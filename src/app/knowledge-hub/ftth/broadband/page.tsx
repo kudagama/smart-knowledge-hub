@@ -159,11 +159,33 @@ ACTION: Dispatch Trouble Ticket to CEN-CSC-TECH under Broadband Service.`;
                 ))}
               </div>
             ) : (
-              <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6 space-y-3">
-                <span className="inline-block rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold px-3 py-1">OLD • HISTORICAL REFERENCE</span>
-                <h3 className="font-black text-slate-900">Past / discontinued plans</h3>
-                <p className="text-sm text-slate-700">The older package tables in the supplied compressed SharePoint screenshot cannot be accurately transcribed. No package is marked discontinued without verified official retirement evidence.</p>
-                <p className="text-xs text-slate-600">When verified, historical packages will be listed here with their original prices, source date, withdrawal date and an OLD badge.</p>
+              <div className="space-y-4">
+                <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5 space-y-2">
+                  <span className="inline-block rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold px-3 py-1">OLD — SALES DISCONTINUED</span>
+                  <h3 className="font-black text-slate-900">Historical Fibre Broadband Packages</h3>
+                  <p className="text-sm text-slate-700">These packages are explicitly marked as unavailable for new sales in the supplied SharePoint page. Existing customer subscriptions may continue; OLD does not mean all connections were disconnected.</p>
+                  <p className="text-xs text-amber-900">Where an old tariff table offers multiple rental versions, prices are left unverified instead of selecting a potentially incorrect amount. Do not promote discontinued packages.</p>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+                  {FIBRE_OLD_PACKAGES.map(plan => (
+                    <article key={plan.id} className="rounded-2xl border border-amber-200 bg-white p-5 space-y-3 shadow-sm">
+                      <div className="flex flex-wrap justify-between items-center gap-2">
+                        <span className="rounded-full bg-amber-100 px-2.5 py-1 text-[10px] font-black text-amber-900">OLD • NO NEW SALES</span>
+                        <span className="text-xs text-slate-500">{plan.type.replaceAll('_',' ')}</span>
+                      </div>
+                      <h3 className="text-base font-black text-slate-900">{plan.name}</h3>
+                      <dl className="space-y-1.5 text-xs">
+                        <div className="flex justify-between gap-3"><dt className="text-slate-500">Sales withdrawn</dt><dd className="font-bold text-amber-900">{plan.salesDiscontinuedFrom ?? 'Not specified'}</dd></div>
+                        <div className="flex justify-between gap-3"><dt className="text-slate-500">Legacy rental</dt><dd className="font-bold">{plan.baseRentalLkr == null ? 'Requires verification' : `Rs. ${plan.baseRentalLkr.toLocaleString('en-LK')}`}</dd></div>
+                        {plan.downloadMbps != null && plan.uploadMbps != null && (
+                          <div className="flex justify-between gap-3"><dt className="text-slate-500">Published bandwidth</dt><dd className="font-bold">{plan.downloadMbps}/{plan.uploadMbps} Mbps</dd></div>
+                        )}
+                      </dl>
+                      {plan.dataOffering && <p className="rounded-lg bg-blue-50 p-2 text-xs text-blue-900">{plan.dataOffering}</p>}
+                      <p className="text-xs text-slate-500">{plan.notes[2] ?? 'Historical SharePoint reference; verify before quoting.'}</p>
+                    </article>
+                  ))}
+                </div>
               </div>
             )}
             <div className="text-xs text-slate-600 bg-white border border-slate-200 rounded-xl p-4 space-y-1">
