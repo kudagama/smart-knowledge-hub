@@ -48,6 +48,16 @@ const FTTH_CARDS = [
     features: ['Trio Shine', 'Trio Vibe / Vibe+', 'Bundled Benefits', 'Rental & Tax References']
   },
   {
+    id: 'virusara-varapprasada',
+    title: 'Virusara Varapprasada',
+    subtitle: 'Special FTTH Package',
+    desc: 'Virusara Triple Play / Double Play initiation charges, voice tariffs, early termination, PEO TV rental and eligibility requirements.',
+    route: '/knowledge-hub/ftth/virusara-varapprasada',
+    icon: Phone,
+    accent: 'text-emerald-800 bg-emerald-50 border-emerald-200',
+    features: ['Rs. 8,000 Source Initiation Charges', 'On-net / Off-net Rates', 'Termination & Commitment', 'CRM Eligibility Conditions']
+  },
+  {
     id: 'old-call-charges',
     title: 'Old Call Charges',
     subtitle: 'Before 20 January 2017',
