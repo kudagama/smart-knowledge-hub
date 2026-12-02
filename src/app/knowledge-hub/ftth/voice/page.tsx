@@ -119,56 +119,9 @@ export default function FTTHVoicePage() {
               <p className="text-xs text-slate-600"><strong>Customer groups:</strong> Residential — {FTTH_VOICE_REFERENCE.eligibility.residential.join(', ')}. Business — {FTTH_VOICE_REFERENCE.eligibility.business.join(', ')}.</p>
               <p className="text-xs text-slate-600"><strong>Bundle eligibility:</strong> Single Play Voice — No; Double Play Broadband / TV — Yes; Triple Play — Yes.</p>
             </div>
-            <div className="rounded-2xl bg-amber-50 border border-amber-200 p-5 space-y-3">
-              <span className="rounded-full bg-amber-200 text-amber-950 px-2 py-1 text-xs font-black">OLD • 20 JAN 2017</span>
-              <h3 className="text-lg font-black text-slate-900">Historical Voice Call Charges</h3>
-              <p className="text-xs text-amber-950">Historical tariff reference only. Do not use these numbers for current billing estimates without authorized verification.</p>
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[950px] border-collapse border border-slate-300 text-center text-xs">
-                  <thead>
-                    <tr className="bg-blue-100">
-                      <th scope="col" rowSpan={3} className="border border-slate-300 p-3 text-left">Call Type</th>
-                      <th scope="colgroup" colSpan={4} className="border border-slate-300 p-2 font-black text-rose-900">Double Play</th>
-                      <th scope="colgroup" colSpan={4} className="border border-slate-300 p-2 font-black text-rose-900">Triple Play</th>
-                    </tr>
-                    <tr className="bg-slate-100">
-                      <th scope="colgroup" colSpan={2} className="border border-slate-300 p-2">Residential</th>
-                      <th scope="colgroup" colSpan={2} className="border border-slate-300 p-2">Business</th>
-                      <th scope="colgroup" colSpan={2} className="border border-slate-300 p-2">Residential</th>
-                      <th scope="colgroup" colSpan={2} className="border border-slate-300 p-2">Business</th>
-                    </tr>
-                    <tr className="bg-slate-50">
-                      {['Active Hrs','Leisure Hrs','Up to 3rd min.','Beyond 3rd min.','Active Hrs','Leisure Hrs','Up to 3rd min.','Beyond 3rd min.'].map((heading,i)=>(
-                        <th scope="col" key={i} className="border border-slate-300 p-2 font-semibold">{heading}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {[
-                      {label:'SLT to SLT (On-net)',rates:FTTH_VOICE_REFERENCE.callCharges.onNet},
-                      {label:'SLT to Other (Off-net)',rates:FTTH_VOICE_REFERENCE.callCharges.offNet}
-                    ].map(row=>(
-                      <tr key={row.label} className="bg-amber-50">
-                        <th scope="row" className="border border-slate-300 p-3 text-left font-bold">{row.label}</th>
-                        {[
-                          row.rates.doublePlay.residential.active,
-                          row.rates.doublePlay.residential.leisure,
-                          row.rates.doublePlay.business.firstThreeMinutes,
-                          row.rates.doublePlay.business.afterThreeMinutes,
-                          row.rates.triplePlay.residential.active,
-                          row.rates.triplePlay.residential.leisure,
-                          row.rates.triplePlay.business.firstThreeMinutes,
-                          row.rates.triplePlay.business.afterThreeMinutes
-                        ].map((charge,i)=>(
-                          <td key={i} className="border border-slate-300 p-3 font-semibold">{charge.toFixed(2)}</td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <p className="text-xs text-slate-700"><strong>Active:</strong> {FTTH_VOICE_REFERENCE.callCharges.activeHours.join(' • ')}</p>
-              <p className="text-xs text-slate-700"><strong>Leisure:</strong> {FTTH_VOICE_REFERENCE.callCharges.leisureHours.join(' • ')}</p>
+            <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-950">
+              <strong>Historical Call Charges</strong> (before 20 January 2017) are archived in a separate FTTH category.
+              <Link href="/knowledge-hub/ftth/old-call-charges" className="ml-1 font-bold underline text-blue-800">View Old Call Charges</Link>
             </div>
             <div className="rounded-2xl bg-blue-50 border border-blue-200 p-5 space-y-2">
               <h3 className="text-sm font-black text-blue-950">Copper to Fibre Migration — My Phone</h3>
