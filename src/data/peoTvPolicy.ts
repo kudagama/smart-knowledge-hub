@@ -4,7 +4,49 @@
 export const PEO_TV_POLICY = {
   source: 'User-provided SharePoint: FTTH PEOTV Packages',
   reviewedAt: '2026-12-02',
-  newConnectionFee: { amountLkr: 10990, appliesTo: 'New PEO TV connection', source: 'User-supplied new connection price', taxStatus: 'Not specified', note: 'Confirm whether the amount includes taxes and when it takes effect before quoting.' },
+  // User previously supplied Rs. 10,990 for an unspecified PEO TV new connection.
+  // Do not use it as a generic quote: later SharePoint table specifies different
+  // new-connection charges by technology and service bundle.
+  unclassifiedNewConnectionReference: {
+    amountLkr: 10990, status: 'NEEDS_SCOPE_VERIFICATION',
+    note: 'Earlier user-provided Rs. 10,990 amount has no identified connection type; not the default fee.'
+  },
+  newConnectionCharges: [
+    {
+      id:'fibre-triple-play', name:'Fibre Triple Play – PEO TV',
+      services:['Voice','Broadband','PEO TV'],
+      cpe:['Fibre ONT','PEO TV STB','Telephone'],
+      amountLkr:12500, type:'FIBRE', reference:'New connection',
+    },
+    {
+      id:'fibre-double-play', name:'Fibre Double Play – PEO TV',
+      services:['Voice','PEO TV'],
+      cpe:['Fibre ONT','PEO TV STB','Telephone'],
+      amountLkr:12500, type:'FIBRE', reference:'New connection',
+    },
+    {
+      id:'fibre-1gbps-triple-play', name:'1 Gbps Fibre Triple Play – PEO TV',
+      services:['Voice','Broadband','PEO TV'],
+      cpe:['Fibre ONT','PEO TV STB','Telephone'],
+      amountLkr:20000, type:'FIBRE',
+      eligiblePackages:['PEO Family','PEO Entertainment','PEO Gold','PEO Platinum','PEO Titanium'],
+      reference:'New connection',
+    },
+    {
+      id:'megaline-double-play', name:'Megaline Double Play – PEO TV',
+      services:['Telephone','PEO TV'],
+      cpe:['PEO TV STB','ADSL Router','Telephone'],
+      amountLkr:15000, type:'MEGALINE', reference:'New connection',
+    },
+    {
+      id:'megaline-triple-play', name:'Megaline Triple Play – PEO TV',
+      services:['Telephone','Broadband','PEO TV'],
+      cpe:['PEO TV STB','ADSL Router','Telephone'],
+      amountLkr:15000, type:'MEGALINE', reference:'New connection',
+    }
+  ],
+  newConnectionChargesSource: 'User-provided SharePoint PEO TV Connection Charges table',
+  newConnectionTaxStatus: 'Not explicitly specified in provided connection charge table; confirm tax inclusion and current applicability before quoting.',
   startupFee: { amountLkr: 10000, appliesTo: 'Existing FTTH customers', effectiveFromAsProvided: '05/17/2026', note: 'Source gives date in MM/DD/YYYY; confirm with policy owner before quoting.' },
   commitment: { months: 12 },
   earlyTermination: { amountLkr: 2500, basis: 'per additional package', note: 'Source states Rs. 2,500 per additional package. Verify applicability and calculation before quoting.' },
