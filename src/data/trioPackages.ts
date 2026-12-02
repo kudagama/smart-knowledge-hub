@@ -159,11 +159,11 @@ export const TRIO_PACKAGES: TrioPackage[] = [
           basePriceLkr: 600.96,
           percentageOfBundle: 12.14,
           cess: 12.26,
-          tl: 90.14,
-          sscl: 18.06,
-          vat: 132.19,
-          totalTaxLkr: 252.65,
-          priceWithTaxLkr: 853.61
+          tl: 91.98,
+          sscl: 18.05,
+          vat: 130.19,
+          totalTaxLkr: 252.48,
+          priceWithTaxLkr: 853.44
         },
         {
           service: 'PEO_TV',
@@ -171,11 +171,11 @@ export const TRIO_PACKAGES: TrioPackage[] = [
           basePriceLkr: 801.28,
           percentageOfBundle: 16.19,
           cess: 16.35,
-          tl: 122.84,
+          tl: 122.64,
           sscl: 24.07,
           vat: 173.58,
-          totalTaxLkr: 336.84,
-          priceWithTaxLkr: 1138.12
+          totalTaxLkr: 336.64,
+          priceWithTaxLkr: 1137.92
         },
         {
           service: 'DIGITAL_SERVICES',
@@ -186,8 +186,8 @@ export const TRIO_PACKAGES: TrioPackage[] = [
           tl: 0.00,
           sscl: 5.23,
           vat: 37.74,
-          totalTaxLkr: 47.06,
-          priceWithTaxLkr: 247.38
+          totalTaxLkr: 47.05,
+          priceWithTaxLkr: 247.37
         }
       ]
     },
@@ -354,10 +354,10 @@ export const TRIO_PACKAGES: TrioPackage[] = [
           percentageOfBundle: 60.34,
           cess: 43.45,
           tl: 0.00,
-          sscl: 55.63,
+          sscl: 55.64,
           vat: 401.24,
-          totalTaxLkr: 500.32,
-          priceWithTaxLkr: 2630.32
+          totalTaxLkr: 500.33,
+          priceWithTaxLkr: 2630.33
         },
         {
           service: 'LINE_RENTAL',
@@ -453,33 +453,33 @@ export const TRIO_PACKAGES: TrioPackage[] = [
           cess: 12.24,
           tl: 0.00,
           sscl: 15.67,
-          vat: 113.03,
+          vat: 113.02,
           totalTaxLkr: 140.94,
           priceWithTaxLkr: 740.94
         },
         {
           service: 'LINE_RENTAL',
           displayName: 'Voice Line Rental (Essential)',
-          basePriceLkr: 440.00,
-          percentageOfBundle: 23.28,
-          cess: 8.98,
-          tl: 67.35,
-          sscl: 13.22,
-          vat: 95.32,
-          totalTaxLkr: 184.87,
-          priceWithTaxLkr: 624.87
+          basePriceLkr: 430.00,
+          percentageOfBundle: 22.75,
+          cess: 8.77,
+          tl: 65.82,
+          sscl: 12.92,
+          vat: 93.15,
+          totalTaxLkr: 180.66,
+          priceWithTaxLkr: 610.66
         },
         {
           service: 'PEO_TV',
           displayName: 'PEO TV Essential (75 Channels) — historical screenshot',
-          basePriceLkr: 850.00,
-          percentageOfBundle: 44.97,
-          cess: 17.34,
-          tl: 130.10,
-          sscl: 25.53,
-          vat: 184.14,
-          totalTaxLkr: 357.10,
-          priceWithTaxLkr: 1207.10
+          basePriceLkr: 860.00,
+          percentageOfBundle: 45.50,
+          cess: 17.54,
+          tl: 131.63,
+          sscl: 25.83,
+          vat: 186.30,
+          totalTaxLkr: 361.31,
+          priceWithTaxLkr: 1221.31
         }
       ]
     },
@@ -516,6 +516,23 @@ export const TRIO_PACKAGES: TrioPackage[] = [
   }
 ];
 
+
+// Tax-source reconciliation: user-provided service allocation table (2026-12-02).
+// Package-level totals are preserved as stated in the supplied table.
+// Service-level rounded figures may differ by LKR 0.01 from component sums;
+// do not silently replace package totals by summing rounded service rows.
+export const TRIO_TAX_REFERENCE = {
+  source: 'User-provided Trio CESS / TL / SSCL / VAT allocation table',
+  asOf: '2026-12-02',
+  status: 'Supplied reference; confirm tariff/tax effective dates before billing',
+  notes: [
+    'Shine: component rounded prices sum to Rs. 6,372.46 vs provided total Rs. 6,372.47.',
+    'Shine: displayed digital tax components sum to Rs. 47.06 vs supplied allocated tax Rs. 47.05.',
+    'PET: rounded TV tax components sum to Rs. 361.30 vs supplied allocated tax Rs. 361.31.',
+    'PET: rounded broadband tax components sum to Rs. 140.93 vs supplied allocated tax Rs. 140.94.',
+    'Taxes are allocation-table values, not a replacement for validated customer invoice calculations.'
+  ]
+} as const;
 
 // Reference supplied by the user: SharePoint "Trio Bundled Packages" screenshot,
 // containing a PET withdrawal date of 27 May 2024 and a Shine activation note
