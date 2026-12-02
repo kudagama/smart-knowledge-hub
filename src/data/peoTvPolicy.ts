@@ -83,6 +83,7 @@ export const PEO_TV_POLICY = {
   additionalConnections: {
     maximumAdditional:2, maximumTotalIncludingPrimary:3,
     standardOneTimeLkr:4990, feeEffectiveFrom:'2022-11-01',
+    primaryId:'IPTV<10 digit telephone number>',
     secondaryIds:['IPTV<10 digit telephone number>_2','IPTV<10 digit telephone number>_3'],
     usePrimaryPhoneWhenTwoVoiceLines:true,
     deletionOrder:'Delete secondary PEO TV services before the primary service.',
@@ -100,5 +101,57 @@ export const PEO_TV_POLICY = {
     'Additional connections are created under the primary Smartline number.',
     'Standard monthly rentals of PEO TV packages require separate published price list and government tax verification.'
   ],
+  installmentOffer: {
+    id: 'PDVS-PEO-PM25-02',
+    title: 'New Installment Plan for PEOTV',
+    status: 'EXPIRED',
+    validUntil: '2026-07-06',
+    eligibility: ['Existing FTTH customers','Existing Copper customers'],
+    totalReferencePriceLkr: 6990,
+    installmentCount: 3,
+    installmentAmountLkr: 2330,
+    conditionsApply: true,
+    options: [
+      {medium:'FTTH',offer:'Standard Offer',existingPriceLkr:6990,installments:3,amountPerInstallmentLkr:2330},
+      {medium:'FTTH',offer:'Loyalty Offer 1',existingPriceLkr:6990,installments:3,amountPerInstallmentLkr:2330},
+      {medium:'Copper',offer:'Standard Offer',existingPriceLkr:6990,installments:3,amountPerInstallmentLkr:2330}
+    ],
+    circularUrl:'https://sltcomlk.sharepoint.com/:b:/s/KnowledgeHub/ERIr8N6LmyJPn6N3s8ISF2YBzJSoDH2mVy5P8LWAD4SphQ?e=jwdshB',
+    productInfoUrl:'https://sltcomlk.sharepoint.com/:i:/s/KnowledgeHub/IQB7aD-dTe9WSKQh3hTY-5ptAbU-fD0tMYA3Zt2cPCzCO9c?e=jQXSFO',
+    notes:'Offer expired 6 July 2026. Do not promote unless renewed by a later authorized circular. The Rs. 6,990 legacy installment offer is distinct from the 2026 Rs. 10,990 upgrade tariff.'
+  },
+  peoTvApp: {
+    name:'PEOTV TV App for Android and Google Smart TV',
+    eligibleExistingCustomers:['SLT-MOBITEL Fibre (FTTH)','4G LTE'],
+    startupFeeLkr:0,
+    status:'SOURCE_CLAIM_REVALIDATION_REQUIRED',
+    notes:'Zero start-up fee applies to the TV App service described in the supplied reference; not to physical PEO TV connections or STB installations.'
+  },
+  serviceFeatures: [
+    {name:'Live TV',description:'More than 90 local and international channels in the source reference; actual channel lineup depends on package.'},
+    {name:'SVOD',description:'Subscription video-on-demand movie packs; selections refreshed monthly.'},
+    {name:'Catch-Up TV',description:'Up to 48 hours of catch-up content; availability varies by programme and channel.'},
+    {name:'MOD',description:'Music on Demand library.'},
+    {name:'VOD',description:'Video on Demand movies across Sinhala, English, Tamil, Hindi, Malayalam and Telugu.'},
+    {name:'TVOD',description:'TV on Demand for earlier TV programmes.'},
+    {name:'Rewind TV',description:'Pause, rewind and fast-forward on TSTV-enabled channels.'},
+    {name:'Start Over TV',description:'Restart the current programme on selected channels.'},
+    {name:'Parental Control',description:'Restrict or hide unsuitable channels, programmes and movies.'},
+    {name:'Favourites',description:'Personalized favourite channel lists.'},
+    {name:'TV Guide',description:'Programme titles, images, synopsis and lineup.'},
+    {name:'Rain Proof',description:'Source-listed description of viewing reliability; not a technical service-level guarantee.'}
+  ],
+  additionalTerms: {
+    commitmentMonths:12,
+    earlyTerminationFeeLkr:2500,
+    downgradeFeeLkr:500,
+    upgradeFeeLkr:0,
+    peoTvTaxReferencePercent:42.02,
+    taxReferenceEffectiveFrom:'2024-01-01',
+    taxRateVerificationRequired:true,
+    tstVRentalLkr:0,
+    taxReferenceUrl:'https://sltcomlk.sharepoint.com/sites/KnowledgeHub/SitePages/TAXES-%26-LEVIES.aspx',
+    notes:'42.02% is a historical 1 Jan 2024 reference, not verified as the current applicable tax rate.'
+  },
   packageCatalogUrl:'https://www.slt.lk/en/personal/peo-tv/packages-and-charges'
 } as const;
