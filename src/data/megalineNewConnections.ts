@@ -39,7 +39,7 @@ export const MEGALINE_NEW_CONNECTIONS = {
     'Eligible add-ons listed: Youth, Messenger, LMS Max, YouTube, Meet Lite, LMS Lite, Gamer Lite, Meet Max and PEOTV Go.',
     'SLT Go was struck through and should not be promoted as an active inclusion.',
     'One-year commitment applies for termination, not promotional upgrades.',
-    'Source says Contact Centre officers can place promotion-upgrade orders for Megaline Freedom to Double/Triple Play.',
+    'Promotional upgrades from Megaline Freedom to Double/Triple Play are subject to current eligibility and approved service channels.',
     'Voice rental options: Home Single Play My Phone and Home Single Play (SLT Phone).'
   ],
   // Component-level taxation per supplied document (historical reference).
