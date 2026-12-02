@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, BookOpen, Globe, HelpCircle, Layers, Phone, Search, Tv, X, Zap } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, Globe, Layers, Phone, Search, Tv, X, Zap, ReceiptText } from 'lucide-react';
 
 // FTTH service catalog only. Fault triage and trouble-ticket workflows live
 // in the dedicated fault-reporting knowledge area, not these product pages.
@@ -48,6 +48,16 @@ const FTTH_CARDS = [
     features: ['Trio Shine', 'Trio Vibe / Vibe+', 'Bundled Benefits', 'Rental & Tax References']
   },
   {
+    id: 'other-charges',
+    title: 'Other Charges',
+    subtitle: 'Relocation & Service Fees',
+    desc: 'FTTH relocation, reconnection, extra-distance charges, ONT reconfiguration and customer equipment damage claims.',
+    route: '/knowledge-hub/ftth/other-charges',
+    icon: ReceiptText,
+    accent: 'text-rose-700 bg-rose-50 border-rose-200',
+    features: ['Smartline Relocation Charges', 'ONT & Wiring Support', 'Reconnection Charges', 'CPE Damage Claim Tariffs']
+  },
+  {
     id: 'vas',
     title: 'VAS',
     subtitle: 'Value-added services',
@@ -87,7 +97,7 @@ export default function FTTHPage() {
           </div>
           <h1 className="text-3xl font-black">SLT Fibre — Services & Packages</h1>
           <p className="text-sm text-cyan-100 max-w-3xl">
-            Browse FTTH Voice, Broadband, PEO TV, Trio bundles and value-added services.
+            Browse FTTH Voice, Broadband, PEO TV, Trio bundles, other charges and value-added services.
             This catalog covers product information and charges only; fault reporting is managed separately.
           </p>
         </div>
