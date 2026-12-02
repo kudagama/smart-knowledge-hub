@@ -100,7 +100,8 @@ export async function GET(request: NextRequest) {
     telemetry: {
       domain: 'SLT_FIBRE_TRIO_BUNDLES',
       version: '2026.1',
-      lastUpdated: '2026-11-01',
+      lastUpdated: '2026-12-02',
+      taxReferenceUpdatedAt: '2026-12-02',
       tariffDataReconciledWithSnapshot: true,
       currentTariffVerified: false,
       ragEndpoint: '/api/knowledge-hub/trio?format=rag',
