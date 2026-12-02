@@ -526,6 +526,8 @@ export const TRIO_TAX_REFERENCE = {
   asOf: '2026-12-02',
   status: 'Supplied reference; confirm tariff/tax effective dates before billing',
   notes: [
+    'Shine: source base Rs. 4,950.00 plus tax Rs. 1,422.48 = Rs. 6,372.48, while the stated total is Rs. 6,372.47.',
+    'Shine: rounded service base amounts sum to Rs. 4,949.99 vs package base Rs. 4,950.00.',
     'Shine: component rounded prices sum to Rs. 6,372.46 vs provided total Rs. 6,372.47.',
     'Shine: displayed digital tax components sum to Rs. 47.06 vs supplied allocated tax Rs. 47.05.',
     'PET: rounded TV tax components sum to Rs. 361.30 vs supplied allocated tax Rs. 361.31.',
