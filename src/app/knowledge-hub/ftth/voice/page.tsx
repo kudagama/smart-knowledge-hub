@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { FTTH_VOICE_REFERENCE } from '@/data/ftthVoiceCatalog';
 import {
   Phone,
   ArrowLeft,
@@ -113,6 +114,90 @@ ACTION: Dispatch Direct Trouble Ticket to AREA-MTCE for outdoor drop cable repla
       {/* 4. MAIN CONTENT */}
       <div className="flex-1 p-6 md:p-8 space-y-6">
         <div className="max-w-5xl mx-auto space-y-6">
+
+          {/* Package catalog and tariffs — shared source for UI and agent assistance. */}
+          <section className="space-y-5" aria-label="FTTH Voice package information">
+            <div className="rounded-2xl bg-white border border-teal-200 p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p className="text-[11px] uppercase tracking-wider font-black text-teal-700">FTTH Voice Package Catalog</p>
+                  <h2 className="mt-1 text-xl font-black text-slate-900">Residential, Business & Unlimited Voice</h2>
+                </div>
+                <span className="rounded-full bg-amber-100 text-amber-900 px-3 py-1 font-bold text-xs">Source reference • verify current rates</span>
+              </div>
+              <p className="mt-2 text-xs text-slate-600">Standard rentals are sourced from a 05 September 2022 reference; old or struck-through rentals are labeled historical. Call charges dated 20 January 2017 must not be quoted as current.</p>
+            </div>
+            <div className="rounded-2xl bg-white border border-slate-200 p-5 space-y-3">
+              <h3 className="text-lg font-black text-slate-900">Standard Voice Line Monthly Rentals</h3>
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[670px] text-left text-xs">
+                  <thead className="bg-teal-50 text-teal-950"><tr>
+                    <th scope="col" className="p-3">Package</th><th scope="col" className="p-3">Residential</th>
+                    <th scope="col" className="p-3">Business</th><th scope="col" className="p-3">Free on-net allowance</th>
+                    <th scope="col" className="p-3">Source status</th></tr></thead>
+                  <tbody>{FTTH_VOICE_REFERENCE.packages.map(plan=>(
+                    <tr className="border-b border-slate-100" key={plan.id}>
+                      <td className="p-3 font-bold text-slate-900">{plan.name}</td>
+                      <td className="p-3">{plan.rental.residential == null ? 'N/A' : `Rs. ${plan.rental.residential.toLocaleString('en-LK')}`}
+                        {plan.previousRental.residential != null && <p className="line-through text-slate-400">Older Rs. {plan.previousRental.residential}</p>}</td>
+                      <td className="p-3">{plan.rental.business == null ? 'N/A' : `Rs. ${plan.rental.business.toLocaleString('en-LK')}`}
+                        {plan.previousRental.business != null && <p className="line-through text-slate-400">Older Rs. {plan.previousRental.business}</p>}</td>
+                      <td className="p-3 text-slate-600">Residential: {plan.onNetFree.residential}<br/>Business: {plan.onNetFree.business}</td>
+                      <td className="p-3"><span className={plan.status==='OLD'?'rounded-full bg-amber-100 text-amber-900 px-2 py-1 font-bold':'rounded-full bg-slate-100 text-slate-600 px-2 py-1 font-bold'}>{plan.status==='OLD'?'OLD rental':'2022 reference'}</span></td>
+                    </tr>
+                  ))}</tbody>
+                </table>
+              </div>
+              <p className="text-xs text-slate-600"><strong>Voice VAS:</strong> CLI, Call Forwarding, Call Waiting, three-party conferencing, Absentee Service and abbreviated dialing, where applicable. Refer to the package VAS bundle.</p>
+            </div>
+            <div className="rounded-2xl bg-white border border-slate-200 p-5 space-y-3">
+              <h3 className="text-lg font-black text-slate-900">Unlimited FTTH Voice Plans</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {FTTH_VOICE_REFERENCE.unlimitedVoicePackages.map(plan=>(
+                  <article key={plan.id} className="rounded-xl border border-teal-200 p-4 space-y-2">
+                    <span className="rounded-full bg-teal-50 text-teal-800 font-bold text-[10px] px-2 py-1">{plan.customerGroup} • {plan.phoneClass}</span>
+                    <h4 className="font-black text-sm text-slate-900">{plan.name}</h4>
+                    <p className="text-xl font-black text-teal-900">Rs. {plan.rentalLkr.toLocaleString('en-LK')}</p>
+                    <p className="text-xs text-slate-500">Monthly rental • current price verification needed</p>
+                    <p className="text-xs text-slate-600">Service order: {plan.serviceOrders.join(' / ')}</p>
+                  </article>
+                ))}
+              </div>
+              <p className="text-xs text-slate-700"><strong>Benefits in source:</strong> {FTTH_VOICE_REFERENCE.unlimitedVoiceBenefits.join(' • ')}.</p>
+              <p className="text-xs text-slate-600"><strong>Customer groups:</strong> Residential — {FTTH_VOICE_REFERENCE.eligibility.residential.join(', ')}. Business — {FTTH_VOICE_REFERENCE.eligibility.business.join(', ')}.</p>
+              <p className="text-xs text-slate-600"><strong>Bundle eligibility:</strong> Single Play Voice — No; Double Play Broadband / TV — Yes; Triple Play — Yes.</p>
+            </div>
+            <div className="rounded-2xl bg-amber-50 border border-amber-200 p-5 space-y-3">
+              <span className="rounded-full bg-amber-200 text-amber-950 px-2 py-1 text-xs font-black">OLD • 20 JAN 2017</span>
+              <h3 className="text-lg font-black text-slate-900">Historical Voice Call Charges</h3>
+              <p className="text-xs text-amber-950">Historical tariff reference only. Do not use these numbers for current billing estimates without authorized verification.</p>
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[560px] text-left text-xs">
+                  <thead className="bg-amber-100"><tr><th scope="col" className="p-3">Type</th><th scope="col" className="p-3">Double Play Active</th><th scope="col" className="p-3">Double Play Leisure</th><th scope="col" className="p-3">Triple Play First 3 min</th><th scope="col" className="p-3">Triple Play After 3 min</th></tr></thead>
+                  <tbody>
+                    {[{label:'On-net (SLT to SLT)',data:FTTH_VOICE_REFERENCE.callCharges.onNet},
+                       {label:'Off-net (SLT to Other)',data:FTTH_VOICE_REFERENCE.callCharges.offNet}].map(row=>(
+                      <tr className="border-t border-amber-100" key={row.label}>
+                        <td className="p-3 font-bold">{row.label}</td>
+                        <td className="p-3">Rs. {row.data.doublePlay.residential.active.toFixed(2)}</td>
+                        <td className="p-3">Rs. {row.data.doublePlay.residential.leisure.toFixed(2)}</td>
+                        <td className="p-3">Rs. {row.data.triplePlay.residential.firstThreeMinutes.toFixed(2)}</td>
+                        <td className="p-3">Rs. {row.data.triplePlay.residential.afterThreeMinutes.toFixed(2)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-xs text-slate-700"><strong>Active:</strong> {FTTH_VOICE_REFERENCE.callCharges.activeHours.join(' • ')}</p>
+              <p className="text-xs text-slate-700"><strong>Leisure:</strong> {FTTH_VOICE_REFERENCE.callCharges.leisureHours.join(' • ')}</p>
+            </div>
+            <div className="rounded-2xl bg-blue-50 border border-blue-200 p-5 space-y-2">
+              <h3 className="text-sm font-black text-blue-950">Copper to Fibre Migration — My Phone</h3>
+              <p className="text-xs text-blue-900">{FTTH_VOICE_REFERENCE.migration.description}</p>
+              <a href={FTTH_VOICE_REFERENCE.references.migration} target="_blank" rel="noopener noreferrer" className="text-xs text-blue-800 font-bold underline">Original My Phone Migration Document</a>
+              <a href={FTTH_VOICE_REFERENCE.references.voiceVAS} target="_blank" rel="noopener noreferrer" className="block text-xs text-blue-800 font-bold underline">Voice VAS Bundle Reference</a>
+            </div>
+          </section>
 
           {/* Triage Rule Banner */}
           <div className="bg-white rounded-2xl border border-teal-200 p-5 shadow-xs flex flex-wrap items-center justify-between gap-4">
