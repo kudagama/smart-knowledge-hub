@@ -60,6 +60,8 @@ export interface TrioPackage {
   };
   broadband: {
     anytimeQuotaGb: number;
+    /** Separate from download quota; listed explicitly only when supported by source. */
+    uploadQuotaGb?: number | null;
     freeNightTime: boolean;
     nightQuotaDesc: string;
     uploadSpeed: string;
@@ -165,7 +167,7 @@ export const TRIO_PACKAGES: TrioPackage[] = [
         },
         {
           service: 'PEO_TV',
-          displayName: 'PEO TV Platinum (95 Channels)',
+          displayName: 'PEO TV (75 Channels) — screenshot reference',
           basePriceLkr: 801.28,
           percentageOfBundle: 16.19,
           cess: 16.35,
@@ -191,6 +193,7 @@ export const TRIO_PACKAGES: TrioPackage[] = [
     },
     broadband: {
       anytimeQuotaGb: 100,
+      uploadQuotaGb: null,
       freeNightTime: true,
       nightQuotaDesc: 'Unlimited Free Night-Time Data (00:00 - 07:00)',
       uploadSpeed: 'Unlimited High-Speed Optical Uploads',
@@ -198,8 +201,8 @@ export const TRIO_PACKAGES: TrioPackage[] = [
       fairUsagePolicy: 'Standard TRCSL Fair Usage Policy applies'
     },
     peoTv: {
-      channelCount: 95,
-      packageTier: 'Platinum / Titanium Tier',
+      channelCount: 75,
+      packageTier: '75-channel lineup (source screenshot; current lineup requires verification)',
       stbIncluded: true,
       freeOttBonus: ['PEO Mobile App (Free Access)', 'Lionsgate Play / HBO Bonus OTT Platform'],
       multiRoomAvailable: true
@@ -213,7 +216,7 @@ export const TRIO_PACKAGES: TrioPackage[] = [
     earlyTerminationFeeLkr: 1000.00,
     highlights: [
       '100 GB Anytime Data + Free Night Time Data',
-      '95 PEO TV Channels with High Definition (HD)',
+      '75 PEO TV Channels (provided SharePoint screenshot; recheck current lineup)',
       'Free Voice Line Rental & Unlimited SLT-to-SLT calls',
       'Free OTT Platform Access (PEO Mobile & Lionsgate/HBO)',
       'Single Consolidated Monthly Bill with bundled savings'
@@ -249,7 +252,7 @@ export const TRIO_PACKAGES: TrioPackage[] = [
       serviceBreakdowns: [
         {
           service: 'BROADBAND',
-          displayName: 'Fibre Broadband (Anytime 70GB)',
+          displayName: 'Fibre Broadband (Anytime 40GB) — screenshot reference',
           basePriceLkr: 2000.00,
           percentageOfBundle: 48.78,
           cess: 40.80,
@@ -273,7 +276,7 @@ export const TRIO_PACKAGES: TrioPackage[] = [
         },
         {
           service: 'PEO_TV',
-          displayName: 'PEO TV Entertainment (87 Channels)',
+          displayName: 'PEO TV Entertainment (90 Channels) — screenshot reference',
           basePriceLkr: 1500.00,
           percentageOfBundle: 36.59,
           cess: 30.60,
@@ -286,7 +289,8 @@ export const TRIO_PACKAGES: TrioPackage[] = [
       ]
     },
     broadband: {
-      anytimeQuotaGb: 70,
+      anytimeQuotaGb: 40,
+      uploadQuotaGb: 40,
       freeNightTime: true,
       nightQuotaDesc: 'Unlimited Free Night-Time Data (00:00 - 07:00)',
       uploadSpeed: 'Unlimited High-Speed Optical Uploads',
@@ -294,7 +298,7 @@ export const TRIO_PACKAGES: TrioPackage[] = [
       fairUsagePolicy: 'Standard TRCSL Fair Usage Policy applies'
     },
     peoTv: {
-      channelCount: 87,
+      channelCount: 90,
       packageTier: 'Entertainment Tier',
       stbIncluded: true,
       freeOttBonus: ['PEO Mobile App (Free Access)'],
@@ -308,8 +312,8 @@ export const TRIO_PACKAGES: TrioPackage[] = [
     commitmentMonths: 12,
     earlyTerminationFeeLkr: 1000.00,
     highlights: [
-      '70 GB Anytime Data + Free Night Time Data',
-      '87 PEO TV Channels with Live Pause & Rewind',
+      '40 GB Anytime Data + Free Night Time Data (screenshot reference)',
+      '90 PEO TV Channels (provided SharePoint screenshot; current lineup to verify)',
       'Free Voice Line Rental & Unlimited SLT-to-SLT calls',
       'Free PEO Mobile companion app included',
       'Balanced pricing for daily entertainment and streaming'
@@ -369,7 +373,7 @@ export const TRIO_PACKAGES: TrioPackage[] = [
         },
         {
           service: 'PEO_TV',
-          displayName: 'PEO TV Starter Plus (70 Channels)',
+          displayName: 'PEO TV Starter Plus (75 Channels) — screenshot reference',
           basePriceLkr: 800.00,
           percentageOfBundle: 22.66,
           cess: 16.32,
@@ -383,6 +387,7 @@ export const TRIO_PACKAGES: TrioPackage[] = [
     },
     broadband: {
       anytimeQuotaGb: 40,
+      uploadQuotaGb: 40,
       freeNightTime: true,
       nightQuotaDesc: 'Unlimited Free Night-Time Data (00:00 - 07:00)',
       uploadSpeed: 'Unlimited High-Speed Optical Uploads',
@@ -390,7 +395,7 @@ export const TRIO_PACKAGES: TrioPackage[] = [
       fairUsagePolicy: 'Standard TRCSL Fair Usage Policy applies'
     },
     peoTv: {
-      channelCount: 70,
+      channelCount: 75,
       packageTier: 'Starter Plus Tier',
       stbIncluded: true,
       freeOttBonus: ['PEO Mobile App'],
@@ -405,7 +410,7 @@ export const TRIO_PACKAGES: TrioPackage[] = [
     earlyTerminationFeeLkr: 1000.00,
     highlights: [
       '40 GB Anytime Data + Free Night Time Data',
-      '70 Popular PEO TV Channels',
+      '75 PEO TV Channels (provided SharePoint screenshot; current lineup to verify)',
       'Free Voice Line Rental & Unlimited SLT-to-SLT calls',
       'Great budget triple-play package for small families',
       'Fast GPON Fiber connectivity with low latency'
@@ -418,7 +423,7 @@ export const TRIO_PACKAGES: TrioPackage[] = [
     name: 'Trio Pet (Discontinued)',
     tier: 'LEGACY',
     isDiscontinued: true,
-    discontinuedNotice: 'Trio Pet package has been officially DISCONTINUED and is no longer available for new activations or migrations.',
+    discontinuedNotice: 'Trio PET is discontinued; supplied SharePoint reference states it is unavailable for new activations from 27 May 2024.',
     tagline: 'Legacy Entry Plan (Discontinued - Not Available for New Sales)',
     badge: 'Discontinued',
     accentColor: {
@@ -442,7 +447,7 @@ export const TRIO_PACKAGES: TrioPackage[] = [
       serviceBreakdowns: [
         {
           service: 'BROADBAND',
-          displayName: 'Fibre Broadband (Anytime 20GB)',
+          displayName: 'Fibre Broadband (Anytime 12GB) — historical screenshot',
           basePriceLkr: 600.00,
           percentageOfBundle: 31.75,
           cess: 12.24,
@@ -466,7 +471,7 @@ export const TRIO_PACKAGES: TrioPackage[] = [
         },
         {
           service: 'PEO_TV',
-          displayName: 'PEO TV Essential (70 Channels)',
+          displayName: 'PEO TV Essential (75 Channels) — historical screenshot',
           basePriceLkr: 850.00,
           percentageOfBundle: 44.97,
           cess: 17.34,
@@ -479,15 +484,16 @@ export const TRIO_PACKAGES: TrioPackage[] = [
       ]
     },
     broadband: {
-      anytimeQuotaGb: 20,
+      anytimeQuotaGb: 12,
+      uploadQuotaGb: 12,
       freeNightTime: false,
-      nightQuotaDesc: 'Standard Anytime 20GB quota allocation (Historical)',
+      nightQuotaDesc: 'Anytime 12GB allocation (historical screenshot reference)',
       uploadSpeed: 'High-Speed Optical GPON Uploads',
       downloadSpeed: 'Up to 100Mbps GPON Fiber Speeds',
       fairUsagePolicy: 'Standard TRCSL Fair Usage Policy applies'
     },
     peoTv: {
-      channelCount: 70,
+      channelCount: 75,
       packageTier: 'Essential TV Tier',
       stbIncluded: true,
       freeOttBonus: ['PEO Mobile App'],
@@ -502,13 +508,33 @@ export const TRIO_PACKAGES: TrioPackage[] = [
     earlyTerminationFeeLkr: 1000.00,
     highlights: [
       '⚠️ DISCONTINUED PACKAGE - Not available for new activations',
-      'Former entry-level triple play package at Rs. 1,890/=',
+      'Historical Rs. 1,890/= package; unavailable for new sales since 27 May 2024 per supplied screenshot',
       'Cannot be sold to new customers',
       'Existing subscribed customers only'
     ],
     bestFor: 'Legacy information only - do NOT recommend to callers'
   }
 ];
+
+
+// Reference supplied by the user: SharePoint "Trio Bundled Packages" screenshot,
+// containing a PET withdrawal date of 27 May 2024 and a Shine activation note
+// effective 1 April 2025. This is a reference snapshot, NOT proof of today's tariff.
+// Package quota/channel corrections above follow that snapshot. Revalidate with
+// the tariff owner before using figures for current sales or customer billing.
+export const TRIO_REFERENCE_REVIEW = {
+  source: 'User-provided SharePoint Trio Bundled Packages screenshot',
+  status: 'Historical reference — current tariff confirmation pending',
+  snapshotNotes: [
+    'Shine 100GB anytime, unlimited upload, 75 PEO TV channels, Rs. 4,950 base.',
+    'Vibe+ 40GB anytime, 40GB upload, 90 PEO TV channels, Rs. 4,100 base.',
+    'Vibe 40GB anytime, 40GB upload, 75 PEO TV channels, Rs. 3,530 base.',
+    'PET 12GB anytime, 12GB upload, 75 PEO TV channels, Rs. 1,890 base; discontinued from 27 May 2024.',
+    'Shine Contact Centre activation allowed from 1 April 2025.',
+    'Downgrade from Trio to Double Play: screenshot says refer to RTOM.'
+  ],
+  policyConflict: 'Screenshot lists voice Rs. 1,000 per remaining month plus PEO TV Rs. 2,500 one time as early termination charges, whereas the existing 2026 Knowledge Hub SOP/FAQ lists Rs. 1,000 + taxes flat. These conflict; obtain current written approval before quoting any termination charge.'
+} as const;
 
 // Active packages for current customer recommendations
 export const TRIO_ACTIVE_PACKAGES = TRIO_PACKAGES.filter(p => !p.isDiscontinued);
@@ -729,9 +755,9 @@ export const TRIO_COMPARISON_MATRIX: TrioComparisonRow[] = [
     featureName: 'Anytime Broadband Quota',
     category: 'INTERNET',
     shine: '100 GB',
-    vibePlus: '70 GB',
+    vibePlus: '40 GB (screenshot)',
     vibe: '40 GB',
-    pet: '20 GB',
+    pet: '12 GB (historical screenshot)',
     tooltip: 'High-speed GPON optical data quota usable anytime 24/7.'
   },
   {
@@ -755,11 +781,11 @@ export const TRIO_COMPARISON_MATRIX: TrioComparisonRow[] = [
   {
     featureName: 'PEO TV Channels',
     category: 'PEO_TV',
-    shine: '95 Channels (HD Tier)',
-    vibePlus: '87 Channels (Entertainment)',
-    vibe: '70 Channels (Starter Plus)',
-    pet: '70 Channels (Essential)',
-    tooltip: 'Live TV channels with Rewind, Pause, and Catch-up TV features.'
+    shine: '75 Channels (screenshot)',
+    vibePlus: '90 Channels (screenshot)',
+    vibe: '75 Channels (screenshot)',
+    pet: '75 Channels (historical screenshot)',
+    tooltip: 'Channel counts from provided SharePoint screenshot; verify current packages before quoting.'
   },
   {
     featureName: 'Free OTT Platform Bonus',
@@ -804,7 +830,7 @@ export const TRIO_COMPARISON_MATRIX: TrioComparisonRow[] = [
     vibePlus: 'Rs. 1,000/= + Taxes',
     vibe: 'Rs. 1,000/= + Taxes',
     pet: 'Rs. 1,000/= + Taxes',
-    tooltip: 'Fee charged if account drops or cancels before 12 months.'
+    tooltip: 'Termination fee conflicts with a historical SharePoint reference. Do not quote without current policy verification.'
   }
 ];
 
@@ -813,6 +839,10 @@ export const TRIO_COMPARISON_MATRIX: TrioComparisonRow[] = [
 // ---------------------------------------------------------------------------
 
 export const TRIO_AI_SYSTEM_CONTEXT = `
+## SOURCE RECONCILIATION WARNING
+Package allowances and PEO TV channel counts below were checked against a user-supplied SharePoint screenshot with 2024/2025 policy references; they are not verified as current. Report package base prices separately from tax-inclusive prices. The screenshot conflicts with the older flat Rs. 1,000 + taxes termination statement: refer termination charges to the current authorized policy; do not give a definitive penalty.
+
+
 # SLT-MOBITEL TRIO BUNDLED PACKAGES (TRIPLE PLAY) KNOWLEDGE BASE
 
 ## Overview
@@ -841,7 +871,7 @@ SLT Trio is a unified "Triple Play" (3-in-1) subscription combining FTTH Voice T
    - Effective Tax Rate: 28.74% (Total Tax: Rs. 1,422.48)
    - Tax Breakdown: CESS 2.04% (Rs. 100.98), TL 4.34% (Rs. 214.63), SSCL 2.56% (Rs. 134.80), VAT 18.00% (Rs. 972.07)
    - Component Allocation: Broadband Rs. 3,347.43 (67.62%), Line Rental Rs. 600.96 (12.14%), PEO TV Rs. 801.28 (16.19%), Digital Rs. 200.32 (4.05%)
-   - Specs: 100 GB Anytime Data + Free Night Time Data (00:00-07:00), 95 PEO TV Channels, Free OTT (PEO Mobile + Lionsgate/HBO), Free Voice Line Rental & Unlimited SLT-to-SLT calls.
+   - Specs: 100 GB Anytime Data + Free Night Time Data (00:00-07:00), 75 PEO TV Channels, Free OTT (PEO Mobile + Lionsgate/HBO), Free Voice Line Rental & Unlimited SLT-to-SLT calls.
 
 2. **Trio Vibe Plus (Vibe+)**
    - Base Price: Rs. 4,100/= (without tax)
@@ -849,7 +879,7 @@ SLT Trio is a unified "Triple Play" (3-in-1) subscription combining FTTH Voice T
    - Effective Tax Rate: 32.98% (Total Tax: Rs. 1,352.07)
    - Tax Breakdown: CESS 2.04% (Rs. 83.64), TL 7.84% (Rs. 321.43), SSCL 2.56% (Rs. 115.33), VAT 18.00% (Rs. 831.67)
    - Component Allocation: Broadband Rs. 2,000.00 (48.78%), Line Rental Rs. 600.00 (14.63%), PEO TV Rs. 1,500.00 (36.59%)
-   - Specs: 70 GB Anytime Data + Free Night Time Data, 87 PEO TV Channels, Free PEO Mobile, Free Line Rental & Unlimited SLT-to-SLT calls.
+   - Specs: 70 GB Anytime Data + Free Night Time Data, 90 PEO TV Channels, Free PEO Mobile, Free Line Rental & Unlimited SLT-to-SLT calls.
 
 3. **Trio Vibe**
    - Base Price: Rs. 3,530/= (without tax)
