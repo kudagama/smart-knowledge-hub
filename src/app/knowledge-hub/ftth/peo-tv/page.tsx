@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { PEO_TV_POLICY } from '@/data/peoTvPolicy';
 import { Tv, ArrowLeft, ArrowRight, Grid } from 'lucide-react';
 
 export default function FTTHPeoTvPage() {
