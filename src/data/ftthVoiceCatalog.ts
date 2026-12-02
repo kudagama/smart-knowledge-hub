@@ -27,19 +27,20 @@ export const FTTH_VOICE_REFERENCE = {
   ],
   callCharges: {
     effectiveFrom:'2017-01-20', status:'HISTORICAL_REFERENCE',
-    // Source table has eight values per call category across double- and triple-play,
-    // with time/rate columns. Preserve these categories rather than infer latest policy.
+    // Exact layout verified against user-supplied screenshot:
+    // DOUBLE PLAY: Residential Active/Leisure; Business up to/beyond 3rd minute.
+    // TRIPLE PLAY: Residential Active/Leisure; Business up to/beyond 3rd minute.
     onNet: {
-      doublePlay:{residential:{active:1.70,leisure:1.50},business:{active:1.70,leisure:1.50}},
-      triplePlay:{residential:{firstThreeMinutes:1.50,afterThreeMinutes:1.50},business:{firstThreeMinutes:1.50,afterThreeMinutes:1.50}}
+      doublePlay:{residential:{active:1.70,leisure:1.50},business:{firstThreeMinutes:1.70,afterThreeMinutes:1.50}},
+      triplePlay:{residential:{active:1.50,leisure:1.50},business:{firstThreeMinutes:1.50,afterThreeMinutes:1.50}}
     },
     offNet: {
-      doublePlay:{residential:{active:2.70,leisure:2.00},business:{active:2.70,leisure:2.00}},
-      triplePlay:{residential:{firstThreeMinutes:2.50,afterThreeMinutes:2.00},business:{firstThreeMinutes:2.50,afterThreeMinutes:2.00}}
+      doublePlay:{residential:{active:2.70,leisure:2.00},business:{firstThreeMinutes:2.70,afterThreeMinutes:2.00}},
+      triplePlay:{residential:{active:2.50,leisure:2.00},business:{firstThreeMinutes:2.50,afterThreeMinutes:2.00}}
     },
     activeHours:['Monday–Friday 07:00–19:00','Saturday 07:00–14:00'],
     leisureHours:['Monday–Friday 00:00–07:00 and 19:00–24:00','Saturday 00:00–07:00 and 14:00–24:00','Sunday and public holidays: all day'],
-    caveat:'Historical call rates as of 20 Jan 2017; check current tariff and unit/billing rules before quoting.'
+    caveat:'Historical call rates as of 20 Jan 2017; the source image does not state the charging unit. Check current tariff, units and billing rules before quoting.'
   },
   unlimitedVoicePackages: [
     {id:'home-myphone-1',name:'Unltd Home My Phone 1st Line',rentalLkr:747,phoneClass:'Customer',serviceOrders:['CREATE','MODIFY'],customerGroup:'Residential',line:1},
