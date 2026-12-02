@@ -130,9 +130,42 @@ ACTION TAKEN: Verified customer subscription date in I-Hub. Advised customer to 
               <h2 className="mt-1 text-xl font-black text-slate-900">PEO TV Service Information</h2>
               <p className="mt-2 text-xs text-slate-600">Structured from supplied SharePoint reference. Confirm the effective fee and current package availability before providing a customer quotation.</p>
             </div>
-            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="rounded-2xl border border-purple-200 bg-white p-5 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h3 className="text-lg font-black text-slate-900">PEO TV — New Connection Charges</h3>
+                <span className="rounded-full bg-purple-100 px-3 py-1 text-[10px] font-black text-purple-900">CHARGES BY CONNECTION TYPE</span>
+              </div>
+              <p className="text-xs text-slate-600">Select the exact Fibre / Megaline service type. The older Rs. 10,990 unspecified reference is not used as a general PEO TV connection fee.</p>
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[700px] text-left text-xs">
+                  <thead className="bg-purple-50 text-purple-950">
+                    <tr>
+                      <th scope="col" className="p-3">Connection / Package Type</th>
+                      <th scope="col" className="p-3">Services Offered</th>
+                      <th scope="col" className="p-3">Customer Premises Equipment</th>
+                      <th scope="col" className="p-3 text-right">Connection Charge</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {PEO_TV_POLICY.newConnectionCharges.map(item => (
+                      <tr key={item.id} className="border-b border-slate-100 align-top">
+                        <td className="p-3 font-bold text-slate-900">
+                          {item.name}
+                          {'eligiblePackages' in item && item.eligiblePackages &&
+                            <p className="mt-1 font-normal text-slate-500">Eligible: {item.eligiblePackages.join(', ')}</p>}
+                        </td>
+                        <td className="p-3 text-slate-700">{item.services.join(' + ')}</td>
+                        <td className="p-3 text-slate-700">{item.cpe.join(' + ')}</td>
+                        <td className="p-3 text-right font-black text-purple-900 whitespace-nowrap">Rs. {item.amountLkr.toLocaleString('en-LK',{minimumFractionDigits:2,maximumFractionDigits:2})}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-xs text-amber-800">Tax inclusion and current pricing must be verified before quoting a customer. Additional connections for existing Smartline customers have a separate charging policy below.</p>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-3">
               {[
-                {label:'NEW Connection Fee',value:`Rs. ${PEO_TV_POLICY.newConnectionFee.amountLkr.toLocaleString('en-LK',{minimumFractionDigits:2,maximumFractionDigits:2})}`,detail:'New PEO TV connection • tax inclusion to verify'},
                 {label:'Existing FTTH Startup Fee',value:`Rs. ${PEO_TV_POLICY.startupFee.amountLkr.toLocaleString('en-LK')}`,detail:'Existing FTTH customers • source effective date: ' + PEO_TV_POLICY.startupFee.effectiveFromAsProvided},
                 {label:'Commitment Period',value:`${PEO_TV_POLICY.commitment.months} Months`,detail:'One year per supplied policy'},
                 {label:'Early Termination',value:`Rs. ${PEO_TV_POLICY.earlyTermination.amountLkr.toLocaleString('en-LK')}`,detail:'Per additional package — verify exact applicability'},
