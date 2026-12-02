@@ -11,11 +11,11 @@ const FTTH_CARDS = [
     id: 'voice',
     title: 'Voice',
     subtitle: 'Voice plans & tariffs',
-    desc: 'Residential and business voice rentals, unlimited voice packages, historical call charges, and migration policies.',
+    desc: 'Residential and business voice rentals, unlimited voice packages and migration policies.',
     route: '/knowledge-hub/ftth/voice',
     icon: Phone,
     accent: 'text-teal-700 bg-teal-50 border-teal-200',
-    features: ['Residential / Business Rentals', 'Unlimited Voice Plans', 'Historical Voice Call Charges', 'My Phone Migration Terms']
+    features: ['Residential / Business Rentals', 'Unlimited Voice Plans', 'My Phone Migration Terms']
   },
   {
     id: 'broadband',
@@ -46,6 +46,16 @@ const FTTH_CARDS = [
     icon: Layers,
     accent: 'text-amber-800 bg-amber-50 border-amber-200',
     features: ['Trio Shine', 'Trio Vibe / Vibe+', 'Bundled Benefits', 'Rental & Tax References']
+  },
+  {
+    id: 'old-call-charges',
+    title: 'Old Call Charges',
+    subtitle: 'Before 20 January 2017',
+    desc: 'Historical FTTH voice call tariffs for Double Play and Triple Play, Residential and Business, plus active/leisure time definitions.',
+    route: '/knowledge-hub/ftth/old-call-charges',
+    icon: Phone,
+    accent: 'text-amber-800 bg-amber-50 border-amber-200',
+    features: ['OLD: Before 20 Jan 2017', 'On-net / Off-net Tariffs', 'Residential / Business Charges', 'Active & Leisure Hours']
   },
   {
     id: 'other-charges',
