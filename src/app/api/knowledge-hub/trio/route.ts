@@ -5,6 +5,7 @@ import {
   TRIO_FAQS,
   TRIO_COMPARISON_MATRIX,
   TRIO_AI_SYSTEM_CONTEXT,
+  TRIO_REFERENCE_REVIEW,
   getTrioPackageById
 } from '@/data/trioPackages';
 
@@ -59,7 +60,8 @@ export async function GET(request: NextRequest) {
         timestamp: new Date().toISOString(),
         query: { package: pkgParam }
       },
-      package: pkg
+      package: pkg,
+      referenceReview: TRIO_REFERENCE_REVIEW
     });
   }
 
@@ -91,10 +93,13 @@ export async function GET(request: NextRequest) {
   // 4. Section filtering
   const responseData: Record<string, any> = {
     success: true,
+    referenceReview: TRIO_REFERENCE_REVIEW,
     telemetry: {
       domain: 'SLT_FIBRE_TRIO_BUNDLES',
       version: '2026.1',
       lastUpdated: '2026-11-01',
+      tariffDataReconciledWithSnapshot: true,
+      currentTariffVerified: false,
       ragEndpoint: '/api/knowledge-hub/trio?format=rag',
       curatedBy: 'Eroshana Rathnayake (Broadband & VAS Knowledge Hub)'
     }
