@@ -63,7 +63,6 @@ export async function GET(request: NextRequest) {
       },
       package: pkg,
       referenceReview: TRIO_REFERENCE_REVIEW,
-    taxReference: TRIO_TAX_REFERENCE,
       taxReference: TRIO_TAX_REFERENCE
     });
   }
@@ -97,6 +96,7 @@ export async function GET(request: NextRequest) {
   const responseData: Record<string, any> = {
     success: true,
     referenceReview: TRIO_REFERENCE_REVIEW,
+    taxReference: TRIO_TAX_REFERENCE,
     telemetry: {
       domain: 'SLT_FIBRE_TRIO_BUNDLES',
       version: '2026.1',
