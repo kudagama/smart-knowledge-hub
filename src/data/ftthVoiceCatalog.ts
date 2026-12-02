@@ -3,7 +3,7 @@
  * STRUCK THROUGH source prices are represented only as oldPriceLkr.
  */
 export const FTTH_VOICE_REFERENCE = {
-  source: 'https://sltcomlk.sharepoint.com/sites/KnowledgeHub/SitePages/FTTH-Voice-Packages.aspx',
+  source: 'User-provided FTTH Voice Packages SharePoint page text (exact page URL not supplied)',
   sourceNote: 'User-supplied FTTH Voice Packages SharePoint page transcription',
   verifiedCurrentRates: false,
   voiceRentalsEffectiveFrom: '2022-09-05',
