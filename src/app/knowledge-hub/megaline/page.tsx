@@ -217,6 +217,20 @@ export default function MegalineServicesHubPage() {
         </div>
       </div>
 
+      <div className="border-b border-teal-100 bg-teal-50 px-6 py-4">
+        <div className="mx-auto max-w-7xl">
+          <Link href="/knowledge-hub/megaline/calling-charges"
+            className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-teal-300 bg-white p-4 shadow-sm transition-all hover:border-teal-500 hover:shadow-md">
+            <div className="space-y-1">
+              <span className="inline-block rounded-full bg-blue-100 px-2.5 py-1 text-[10px] font-black text-blue-900">VOICE TARIFF REFERENCE</span>
+              <h2 className="text-base font-black text-slate-900">Megaline Calling Charges</h2>
+              <p className="text-xs text-slate-600">Plan A (from January 2017), historical Plan B/C, Home & Office rates, time bands and Rs. 500 migration fee.</p>
+            </div>
+            <span className="inline-flex items-center gap-2 text-xs font-black text-teal-800">View Calling Charges <ArrowRight className="h-4 w-4" /></span>
+          </Link>
+        </div>
+      </div>
+
       {/* 3. HERO BANNER */}
       <div className="p-6 max-w-7xl mx-auto w-full space-y-6">
         <div className="p-6 bg-gradient-to-r from-emerald-950 via-teal-900 to-slate-950 rounded-2xl text-white shadow-xl border border-teal-600/30 relative overflow-hidden">
