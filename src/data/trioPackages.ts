@@ -300,7 +300,7 @@ export const TRIO_PACKAGES: TrioPackage[] = [
       uploadQuotaGb: 40,
       freeNightTime: true,
       nightQuotaDesc: 'Unlimited Free Night-Time Data (00:00 - 07:00)',
-      uploadSpeed: 'Unlimited High-Speed Optical Uploads',
+      uploadSpeed: '40 GB Upload Data allowance (not a speed guarantee)',
       downloadSpeed: 'Up to 1Gbps GPON Fiber Speeds',
       fairUsagePolicy: 'Standard TRCSL Fair Usage Policy applies'
     },
@@ -319,11 +319,12 @@ export const TRIO_PACKAGES: TrioPackage[] = [
     commitmentMonths: 12,
     earlyTerminationFeeLkr: 1000.00,
     highlights: [
-      '40 GB Anytime Data + Free Night Time Data (screenshot reference)',
-      '90 PEO TV Channels (provided SharePoint screenshot; current lineup to verify)',
-      'Free Voice Line Rental & Unlimited SLT-to-SLT calls',
-      'Free PEO Mobile companion app included',
-      'Balanced pricing for daily entertainment and streaming'
+      '40 GB Upload Data',
+      'Unlimited Voice Calls (SLT-to-SLT Wireline; verify off-net terms)',
+      '40 GB Anytime Data',
+      'PEO TV 90 Channels',
+      'PEO Mobile App (Free Access — existing catalog)'
+
     ],
     bestFor: 'Modern households enjoying a mix of sports, kids entertainment & streaming'
   },
@@ -397,7 +398,7 @@ export const TRIO_PACKAGES: TrioPackage[] = [
       uploadQuotaGb: 40,
       freeNightTime: true,
       nightQuotaDesc: 'Unlimited Free Night-Time Data (00:00 - 07:00)',
-      uploadSpeed: 'Unlimited High-Speed Optical Uploads',
+      uploadSpeed: '40 GB Upload Data allowance (not a speed guarantee)',
       downloadSpeed: 'Up to 1Gbps GPON Fiber Speeds',
       fairUsagePolicy: 'Standard TRCSL Fair Usage Policy applies'
     },
@@ -416,11 +417,11 @@ export const TRIO_PACKAGES: TrioPackage[] = [
     commitmentMonths: 12,
     earlyTerminationFeeLkr: 1000.00,
     highlights: [
-      '40 GB Anytime Data + Free Night Time Data',
-      '75 PEO TV Channels (provided SharePoint screenshot; current lineup to verify)',
-      'Free Voice Line Rental & Unlimited SLT-to-SLT calls',
-      'Great budget triple-play package for small families',
-      'Fast GPON Fiber connectivity with low latency'
+      '40 GB Upload Data',
+      'Unlimited Voice Calls (SLT-to-SLT Wireline; verify off-net terms)',
+      '40 GB Anytime Data',
+      'PEO TV 75 Channels'
+
     ],
     bestFor: 'Small households wanting essential fiber connectivity, local TV & free landline'
   },
@@ -552,6 +553,7 @@ export const TRIO_REFERENCE_REVIEW = {
   source: 'User-provided SharePoint Trio Bundled Packages screenshot',
   status: 'Historical reference — current tariff confirmation pending',
   benefitUpdate: 'Trio Shine benefits supplied by user on 2026-12-02: unlimited upload data, unlimited voice calls, 100GB anytime, 25GB YouTube/social media, 75 PEO TV channels, 50GB free EStorage. Verify scope and current eligibility.',
+  additionalPackageBenefitReview: 'Vibe+ and Vibe each show 40GB anytime and 40GB upload in supplied historical SharePoint reference; 90 and 75 PEO TV channels respectively. Unlimited calls limited to previously documented SLT-to-SLT service scope.',
   snapshotNotes: [
     'Shine 100GB anytime, unlimited upload, 75 PEO TV channels, Rs. 4,950 base.',
     'Vibe+ 40GB anytime, 40GB upload, 90 PEO TV channels, Rs. 4,100 base.',
@@ -818,10 +820,10 @@ export const TRIO_COMPARISON_MATRIX: TrioComparisonRow[] = [
     featureName: 'Broadband Uploads',
     category: 'INTERNET',
     shine: 'Unlimited High-Speed',
-    vibePlus: 'Unlimited High-Speed',
-    vibe: 'Unlimited High-Speed',
+    vibePlus: '40 GB Upload Data',
+    vibe: '40 GB Upload Data',
     pet: 'Standard Speed',
-    tooltip: 'Optical fiber symmetric upload capabilities.'
+    tooltip: 'Upload data allowance from supplied historical SharePoint screenshot, not guaranteed upload speed.'
   },
   {
     featureName: 'PEO TV Channels',
