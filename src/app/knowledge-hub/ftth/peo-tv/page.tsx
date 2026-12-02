@@ -130,9 +130,10 @@ ACTION TAKEN: Verified customer subscription date in I-Hub. Advised customer to 
               <h2 className="mt-1 text-xl font-black text-slate-900">PEO TV Service Information</h2>
               <p className="mt-2 text-xs text-slate-600">Structured from supplied SharePoint reference. Confirm the effective fee and current package availability before providing a customer quotation.</p>
             </div>
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
               {[
-                {label:'Startup Fee',value:`Rs. ${PEO_TV_POLICY.startupFee.amountLkr.toLocaleString('en-LK')}`,detail:'Existing FTTH customers • source effective date: ' + PEO_TV_POLICY.startupFee.effectiveFromAsProvided},
+                {label:'NEW Connection Fee',value:`Rs. ${PEO_TV_POLICY.newConnectionFee.amountLkr.toLocaleString('en-LK',{minimumFractionDigits:2,maximumFractionDigits:2})}`,detail:'New PEO TV connection • tax inclusion to verify'},
+                {label:'Existing FTTH Startup Fee',value:`Rs. ${PEO_TV_POLICY.startupFee.amountLkr.toLocaleString('en-LK')}`,detail:'Existing FTTH customers • source effective date: ' + PEO_TV_POLICY.startupFee.effectiveFromAsProvided},
                 {label:'Commitment Period',value:`${PEO_TV_POLICY.commitment.months} Months`,detail:'One year per supplied policy'},
                 {label:'Early Termination',value:`Rs. ${PEO_TV_POLICY.earlyTermination.amountLkr.toLocaleString('en-LK')}`,detail:'Per additional package — verify exact applicability'},
               ].map(item=>(
