@@ -68,6 +68,16 @@ const FTTH_CARDS = [
     features: ['OLD: Before 20 Jan 2017', 'On-net / Off-net Tariffs', 'Residential / Business Charges', 'Active & Leisure Hours']
   },
   {
+    id: 'lanka-bell-migration',
+    title: 'Lanka Bell Migration',
+    subtitle: 'Lanka Bell to SLT Fibre',
+    desc: 'Reference information for eligible Lanka Bell residential, Enterprise and SME customers migrating to SLT Fibre services.',
+    route: '/knowledge-hub/ftth/lanka-bell-migration',
+    icon: ArrowRight,
+    accent: 'text-sky-800 bg-sky-50 border-sky-200',
+    features: ['Residential Migration Overview', 'Enterprise & SME Eligibility', 'Applicable Connection Rules', 'Authorized Package Verification']
+  },
+  {
     id: 'other-charges',
     title: 'Other Charges',
     subtitle: 'Relocation & Service Fees',
