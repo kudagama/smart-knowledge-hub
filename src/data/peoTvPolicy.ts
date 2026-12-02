@@ -4,6 +4,7 @@
 export const PEO_TV_POLICY = {
   source: 'User-provided SharePoint: FTTH PEOTV Packages',
   reviewedAt: '2026-12-02',
+  newConnectionFee: { amountLkr: 10990, appliesTo: 'New PEO TV connection', source: 'User-supplied new connection price', taxStatus: 'Not specified', note: 'Confirm whether the amount includes taxes and when it takes effect before quoting.' },
   startupFee: { amountLkr: 10000, appliesTo: 'Existing FTTH customers', effectiveFromAsProvided: '05/17/2026', note: 'Source gives date in MM/DD/YYYY; confirm with policy owner before quoting.' },
   commitment: { months: 12 },
   earlyTermination: { amountLkr: 2500, basis: 'per additional package', note: 'Source states Rs. 2,500 per additional package. Verify applicability and calculation before quoting.' },
