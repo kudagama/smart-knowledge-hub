@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { FIBRE_NEW_PACKAGES, FIBRE_OLD_PACKAGES, FIBRE_CATALOG_REVIEW, FIBRE_SOURCES } from '@/data/fibreBroadbandCatalog';
 import {
   Globe,
   Wifi,
@@ -21,6 +22,7 @@ import {
 
 export default function FTTHBroadbandPage() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [planView, setPlanView] = useState<'NEW' | 'OLD'>('NEW');
 
   const ttLosRed = `SERVICE: FTTH Broadband
 FAULT: LOS Indicator Red / Optical Signal Lost
@@ -108,6 +110,67 @@ ACTION: Dispatch Trouble Ticket to CEN-CSC-TECH under Broadband Service.`;
       {/* 4. MAIN CONTENT */}
       <div className="flex-1 p-6 md:p-8 space-y-6">
         <div className="max-w-5xl mx-auto space-y-6">
+
+          {/* January 2026 tariff catalog — separate from operational fault procedures. */}
+          <section className="space-y-5" aria-label="FTTH Fibre Broadband Packages">
+            <div className="rounded-2xl bg-white border border-slate-200 p-5 shadow-sm">
+              <div className="flex flex-wrap gap-3 justify-between items-center">
+                <div>
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-blue-700">Fibre Broadband / Plans</p>
+                  <h2 className="mt-1 text-xl font-black text-slate-900">Fibre Broadband Packages</h2>
+                  <p className="mt-1 text-xs text-slate-600">New January 2026 plans and historical packages are kept separate.</p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <button type="button" onClick={() => setPlanView('NEW')}
+                    className={`rounded-xl px-4 py-2 text-sm font-bold border ${planView==='NEW'?'bg-emerald-700 border-emerald-700 text-white':'bg-white border-slate-300 text-slate-700 hover:bg-slate-50'}`}>
+                    NEW — 2026 ({FIBRE_NEW_PACKAGES.length})
+                  </button>
+                  <button type="button" onClick={() => setPlanView('OLD')}
+                    className={`rounded-xl px-4 py-2 text-sm font-bold border ${planView==='OLD'?'bg-amber-700 border-amber-700 text-white':'bg-white border-slate-300 text-slate-700 hover:bg-slate-50'}`}>
+                    OLD / Historical ({FIBRE_OLD_PACKAGES.length})
+                  </button>
+                </div>
+              </div>
+              <div className="mt-4 border border-amber-200 bg-amber-50 rounded-xl p-3 text-xs text-amber-950">
+                <strong>Reference-only pricing:</strong> Rental values come from the 2026 SLT application form. Composite tax rates come from the supplied SharePoint table.
+                Estimated tax-inclusive amounts are NOT verified billed totals. Confirm current prices, entitlements and sale availability with the tariff owner.
+              </div>
+            </div>
+            {planView === 'NEW' ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+                {FIBRE_NEW_PACKAGES.map(plan => (
+                  <article key={plan.id} className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+                    <div className="flex justify-between items-center gap-2">
+                      <span className="rounded-full bg-emerald-100 text-emerald-800 font-black text-[10px] px-2.5 py-1">NEW • JAN 2026</span>
+                      <span className="text-[10px] text-slate-500">{plan.type === 'UNLIMITED' ? 'Unlimited lineup' : 'Starter lineup'}</span>
+                    </div>
+                    <h3 className="text-lg font-black text-slate-900">{plan.name}</h3>
+                    <div>
+                      <div className="text-2xl font-black text-blue-900">Rs. {plan.baseRentalLkr?.toLocaleString('en-LK')}</div>
+                      <p className="text-xs text-slate-500">Monthly rental before tax (2026 form)</p>
+                    </div>
+                    <dl className="space-y-2 border-t border-slate-100 pt-3 text-xs">
+                      <div className="flex justify-between gap-3"><dt className="text-slate-600">Composite effective tax</dt><dd className="font-bold">{plan.effectiveCompositeTaxRatePercent}%</dd></div>
+                      <div className="flex justify-between gap-3"><dt className="text-slate-600">Illustrative tax amount</dt><dd className="font-bold">Rs. {plan.indicativeTaxLkr?.toLocaleString('en-LK',{minimumFractionDigits:2,maximumFractionDigits:2})}</dd></div>
+                      <div className="flex justify-between gap-3"><dt className="text-slate-600">Illustrative total</dt><dd className="font-bold">Rs. {plan.indicativeTotalLkr?.toLocaleString('en-LK',{minimumFractionDigits:2,maximumFractionDigits:2})}</dd></div>
+                    </dl>
+                    <p className="text-xs text-amber-800">Current sales status, speeds, quotas and billed total need verification.</p>
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6 space-y-3">
+                <span className="inline-block rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold px-3 py-1">OLD • HISTORICAL REFERENCE</span>
+                <h3 className="font-black text-slate-900">Past / discontinued plans</h3>
+                <p className="text-sm text-slate-700">The older package tables in the supplied compressed SharePoint screenshot cannot be accurately transcribed. No package is marked discontinued without verified official retirement evidence.</p>
+                <p className="text-xs text-slate-600">When verified, historical packages will be listed here with their original prices, source date, withdrawal date and an OLD badge.</p>
+              </div>
+            )}
+            <div className="text-xs text-slate-600 bg-white border border-slate-200 rounded-xl p-4 space-y-1">
+              <p><strong>Catalog status:</strong> {FIBRE_CATALOG_REVIEW.sourceStatus}</p>
+              <a href={FIBRE_SOURCES.officialForm2026} target="_blank" rel="noopener noreferrer" className="text-blue-700 hover:underline">SLT 2026 connection application form (source of base rentals)</a>
+            </div>
+          </section>
 
           {/* 4 High-Frequency Decision Trees Quick Launch */}
           <div className="space-y-3">
