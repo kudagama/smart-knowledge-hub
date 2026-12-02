@@ -246,7 +246,7 @@ ACTION TAKEN: Verified customer subscription date in I-Hub. Advised customer to 
                 </div>
               ))}
               <div className="space-y-2 text-xs text-slate-700">
-                <p><strong>CRM service names:</strong> {PEO_TV_POLICY.additionalConnections.secondaryIds.join(' and ')}</p>
+                <p><strong>CRM service names:</strong> Primary: {PEO_TV_POLICY.additionalConnections.primaryId}; additional: {PEO_TV_POLICY.additionalConnections.secondaryIds.join(' and ')}</p>
                 <p>For two Smartline voice numbers, use the primary telephone number to create additional services.</p>
                 <p>On deletion, remove secondary PEO TV services first. Staff PEO TV packages cannot be provisioned as additional connections. Peo Uthayam is not available via Smartline.</p>
                 <p>VOD and extra subscribed channels incur separate charges; government taxes may apply.</p>
@@ -254,6 +254,75 @@ ACTION TAKEN: Verified customer subscription date in I-Hub. Advised customer to 
               <div className="rounded-xl bg-amber-50 p-3 text-xs text-amber-900"><strong>OLD promotion:</strong> Regional Rs. 3,000 connection promotional rate is struck through in source; do not use as a current rate.</div>
               <a href={PEO_TV_POLICY.packageCatalogUrl} target="_blank" rel="noopener noreferrer" className="text-xs font-bold text-blue-700 underline">Official PEO TV package rental list</a>
             </div>
+          </section>
+
+          {/* Historical installment offer — expired on 6 July 2026. */}
+          <section className="rounded-2xl border border-amber-300 bg-white p-5 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="text-lg font-black text-slate-900">PEO TV Installment Plan</h2>
+                <p className="text-xs text-slate-500">Reference: {PEO_TV_POLICY.installmentOffer.id}</p>
+              </div>
+              <span className="rounded-full bg-amber-100 border border-amber-300 px-3 py-1 text-xs font-black text-amber-900">OLD / EXPIRED • 06 JUL 2026</span>
+            </div>
+            <div className="rounded-xl bg-amber-50 p-3 text-xs font-semibold text-amber-950">
+              This offer expired on 06 July 2026. Do not advertise the installment option as currently available without an approved renewal.
+              The Rs. 6,990 offer is distinct from the Rs. 10,990 existing-connection upgrade tariff.
+            </div>
+            <div className="grid gap-3 sm:grid-cols-3">
+              {PEO_TV_POLICY.installmentOffer.options.map((item,index)=>(
+                <div key={index} className="rounded-xl border border-slate-200 p-4 space-y-2">
+                  <p className="text-xs font-black text-slate-900">{item.medium} — {item.offer}</p>
+                  <p className="text-2xl font-black text-purple-900">Rs. {item.amountPerInstallmentLkr.toLocaleString('en-LK')} × {item.installments}</p>
+                  <p className="text-xs text-slate-500">Original total: Rs. {item.existingPriceLkr.toLocaleString('en-LK')}</p>
+                </div>
+              ))}
+            </div>
+            <p className="text-xs text-slate-600">Eligibility: Existing FTTH and Copper customers. Conditions applied under the previous offer.</p>
+            <div className="flex flex-wrap gap-4 text-xs">
+              <a href={PEO_TV_POLICY.installmentOffer.circularUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-blue-700 underline">Installment Circular</a>
+              <a href={PEO_TV_POLICY.installmentOffer.productInfoUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-blue-700 underline">Product Information</a>
+            </div>
+          </section>
+
+          {/* Consumer service functions, app onboarding and commercial conditions. */}
+          <section className="rounded-2xl border border-slate-200 bg-white p-5 space-y-5">
+            <div>
+              <h2 className="text-lg font-black text-slate-900">PEO TV Features & TV App</h2>
+              <p className="mt-1 text-xs text-slate-600">Features depend on the subscribed package and channel rights.</p>
+            </div>
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+              <div className="flex flex-wrap justify-between gap-3">
+                <div><h3 className="text-sm font-black text-emerald-900">{PEO_TV_POLICY.peoTvApp.name}</h3>
+                  <p className="mt-1 text-xs text-emerald-900">For existing FTTH and 4G LTE customers</p></div>
+                <div className="text-right"><div className="text-xl font-black text-emerald-900">Rs. 0</div>
+                  <div className="text-xs text-emerald-900">App startup fee (source reference)</div></div>
+              </div>
+              <p className="mt-2 text-xs text-emerald-950">Zero startup applies to this TV App offer only, not to standard STB/new physical PEO TV installation. Confirm current offer validity.</p>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {PEO_TV_POLICY.serviceFeatures.map(item=>(
+                <div key={item.name} className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+                  <h3 className="text-sm font-bold text-slate-900">{item.name}</h3>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-600">{item.description}</p>
+                </div>
+              ))}
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                {label:'Downgrade Fee',value:`Rs. ${PEO_TV_POLICY.additionalTerms.downgradeFeeLkr.toLocaleString('en-LK')}`},
+                {label:'Package Upgrade',value:'Free of Charge'},
+                {label:'TSTV Rental',value:'Free'},
+                {label:'Tax Rate Reference',value:`${PEO_TV_POLICY.additionalTerms.peoTvTaxReferencePercent}% (2024)`}
+              ].map(item=>(
+                <div key={item.label} className="rounded-lg border border-slate-200 p-3">
+                  <p className="text-[11px] text-slate-500">{item.label}</p>
+                  <p className="mt-1 font-black text-slate-900">{item.value}</p>
+                </div>
+              ))}
+            </div>
+            <p className="text-xs text-amber-900">The 42.02% PEO TV tax figure is dated 01 Jan 2024 and has not been confirmed as the current rate. Early termination Rs. 2,500 and 12-month commitment are source-listed policy references; verify current applicability.</p>
+            <a href={PEO_TV_POLICY.additionalTerms.taxReferenceUrl} target="_blank" rel="noopener noreferrer" className="inline-block text-xs font-bold text-blue-700 underline">SharePoint Taxes & Levies Reference</a>
           </section>
 
           {/* Triage Rule Banner */}
