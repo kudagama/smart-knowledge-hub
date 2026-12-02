@@ -164,6 +164,29 @@ ACTION TAKEN: Verified customer subscription date in I-Hub. Advised customer to 
               </div>
               <p className="text-xs text-amber-800">Tax inclusion and current pricing must be verified before quoting a customer. Additional connections for existing Smartline customers have a separate charging policy below.</p>
             </div>
+            <div className="rounded-2xl border border-sky-200 bg-white p-5 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h3 className="text-lg font-black text-slate-900">PEO TV Upgrade Charges — Existing Connections</h3>
+                <span className="rounded-full bg-sky-100 px-3 py-1 text-[10px] font-black text-sky-900">UPGRADE • NOT NEW CONNECTION</span>
+              </div>
+              {PEO_TV_POLICY.upgradeCharges.map(upgrade => (
+                <div key={upgrade.id} className="rounded-xl bg-sky-50 border border-sky-100 p-4 space-y-3">
+                  <div className="flex flex-wrap justify-between gap-3">
+                    <div>
+                      <p className="font-black text-slate-900">{upgrade.name}</p>
+                      <p className="mt-1 text-xs text-slate-600">Services: {upgrade.services.join(' + ')}</p>
+                      <p className="text-xs text-slate-600">CPE: {upgrade.cpe.join(' + ')}</p>
+                    </div>
+                    <div className="text-2xl font-black text-blue-900">Rs. {upgrade.amountLkr.toLocaleString('en-LK',{minimumFractionDigits:2,maximumFractionDigits:2})}</div>
+                  </div>
+                  <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs">
+                    <a href={upgrade.circularUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-blue-700 underline">Circular {upgrade.circularNumber}</a>
+                    <a href={upgrade.productInfoUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-blue-700 underline">Product Info — 06 Jul 2026</a>
+                  </div>
+                  <p className="text-xs text-amber-900">Tax inclusion not specified. The older Rs. 10,000 FTTH startup reference is kept separately; verify which fee applies under current policy before quoting.</p>
+                </div>
+              ))}
+            </div>
             <div className="grid gap-3 sm:grid-cols-3">
               {[
                 {label:'Existing FTTH Startup Fee',value:`Rs. ${PEO_TV_POLICY.startupFee.amountLkr.toLocaleString('en-LK')}`,detail:'Existing FTTH customers • source effective date: ' + PEO_TV_POLICY.startupFee.effectiveFromAsProvided},
