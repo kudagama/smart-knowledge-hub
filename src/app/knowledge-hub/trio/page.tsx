@@ -514,16 +514,27 @@ export default function TrioBundledPackagesPage() {
                         </div>
                       </div>
 
-                      {/* Shine has six benefits, as confirmed by the supplied plan list. */}
-                      {pkg.id === 'trio-shine' ? (
+                      {/* Active Trio plans: render real package-specific benefits, never generic assumptions. */}
+                      {!pkg.isDiscontinued ? (
                         <div className="pt-4 space-y-3">
                           {[
-                            { icon: Wifi, label: 'Unlimited Upload Data', detail: 'Upload allowance; not a guaranteed upload speed', color: 'bg-blue-50 text-blue-700' },
+                            ...(pkg.broadband.unlimitedUploadData
+                              ? [{ icon: Wifi, label: 'Unlimited Upload Data', detail: 'Upload allowance, not guaranteed speed', color: 'bg-blue-50 text-blue-700' }]
+                              : pkg.broadband.uploadQuotaGb != null
+                                ? [{ icon: Wifi, label: `${pkg.broadband.uploadQuotaGb} GB Upload Data`, detail: 'Upload data allowance, not upload speed', color: 'bg-blue-50 text-blue-700' }]
+                                : []),
                             { icon: Phone, label: 'Unlimited Voice Calls', detail: pkg.voice.sltToSltMinutes + ' (other networks subject to tariff)', color: 'bg-emerald-50 text-emerald-700' },
                             { icon: Wifi, label: `${pkg.broadband.anytimeQuotaGb} GB Anytime Data`, detail: 'Anytime broadband allowance', color: 'bg-sky-50 text-sky-700' },
-                            { icon: Sparkles, label: `YouTube and Social Media ${pkg.broadband.youtubeSocialMediaQuotaGb} GB`, detail: 'Eligible apps and usage rules require confirmation', color: 'bg-amber-50 text-amber-700' },
-                            { icon: Tv, label: `PEO TV ${pkg.peoTv.channelCount} Channels`, detail: 'TV channel lineup subject to current availability', color: 'bg-purple-50 text-purple-700' },
-                            { icon: Layers, label: `EStorage ${pkg.eStorageFreeGb} GB Free`, detail: 'Free cloud storage allowance', color: 'bg-cyan-50 text-cyan-700' }
+                            ...(pkg.broadband.youtubeSocialMediaQuotaGb != null
+                              ? [{ icon: Sparkles, label: `YouTube and Social Media ${pkg.broadband.youtubeSocialMediaQuotaGb} GB`, detail: 'Eligible apps and usage rules require confirmation', color: 'bg-amber-50 text-amber-700' }]
+                              : []),
+                            { icon: Tv, label: `PEO TV ${pkg.peoTv.channelCount} Channels`, detail: 'Channel lineup should be verified before quoting', color: 'bg-purple-50 text-purple-700' },
+                            ...(pkg.eStorageFreeGb != null
+                              ? [{ icon: Layers, label: `EStorage ${pkg.eStorageFreeGb} GB Free`, detail: 'Free storage allowance', color: 'bg-cyan-50 text-cyan-700' }]
+                              : []),
+                            ...(pkg.peoTv.freeOttBonus.length
+                              ? [{ icon: Sparkles, label: 'PEO TV / OTT Extras', detail: pkg.peoTv.freeOttBonus.join(' • '), color: 'bg-amber-50 text-amber-700' }]
+                              : [])
                           ].map(({ icon: BenefitIcon, label, detail, color }) => (
                             <div key={label} className="flex items-start gap-2.5 text-xs">
                               <div className={`p-1.5 rounded-md shrink-0 mt-0.5 ${color}`}>
@@ -537,74 +548,12 @@ export default function TrioBundledPackagesPage() {
                           ))}
                         </div>
                       ) : (
-                      <div className="pt-4 space-y-2.5">
-                        
-                        {/* 1. Broadband Quota */}
-                        <div className="flex items-start gap-2.5 text-xs">
-                          <div className="p-1.5 rounded-md bg-blue-50 text-[#005696] shrink-0 mt-0.5">
-                            <Wifi className="w-3.5 h-3.5" />
-                          </div>
-                          <div className="leading-tight">
-                            <div className="font-bold text-slate-800">
-                              {pkg.broadband.anytimeQuotaGb} GB Anytime Data
-                            </div>
-                            <div className="text-[11px] text-slate-500">
-                              {pkg.broadband.freeNightTime ? (
-                                <span className="text-emerald-700 font-medium">
-                                  + Free Night Data (00:00 - 07:00)
-                                </span>
-                              ) : (
-                                'Standard Anytime Allocation'
-                              )}
-                            </div>
-                          </div>
+                        <div className="pt-4 space-y-2 text-xs text-slate-600">
+                          <div>{pkg.broadband.anytimeQuotaGb} GB Anytime Data (historical)</div>
+                          <div>{pkg.peoTv.channelCount} PEO TV Channels (historical)</div>
+                          <div>{pkg.voice.sltToSltMinutes}</div>
+                          <p className="font-bold text-rose-700">Discontinued — not available for new sales</p>
                         </div>
-
-                        {/* 2. PEO TV Channels */}
-                        <div className="flex items-start gap-2.5 text-xs">
-                          <div className="p-1.5 rounded-md bg-purple-50 text-purple-700 shrink-0 mt-0.5">
-                            <Tv className="w-3.5 h-3.5" />
-                          </div>
-                          <div className="leading-tight">
-                            <div className="font-bold text-slate-800">
-                              {pkg.peoTv.channelCount} PEO TV Channels
-                            </div>
-                            <div className="text-[11px] text-slate-500">
-                              {pkg.peoTv.packageTier} • HD STB Included
-                            </div>
-                          </div>
-                        </div>
-
-                        {/* 3. Voice Line Rental */}
-                        <div className="flex items-start gap-2.5 text-xs">
-                          <div className="p-1.5 rounded-md bg-emerald-50 text-emerald-700 shrink-0 mt-0.5">
-                            <Phone className="w-3.5 h-3.5" />
-                          </div>
-                          <div className="leading-tight">
-                            <div className="font-bold text-slate-800">
-                              Free Voice Line Rental
-                            </div>
-                            <div className="text-[11px] text-slate-500">
-                              {pkg.voice.sltToSltMinutes}
-                            </div>
-                          </div>
-                        </div>
-
-                        {/* 4. Free OTT Platform Perks */}
-                        <div className="flex items-start gap-2.5 text-xs">
-                          <div className="p-1.5 rounded-md bg-amber-50 text-amber-700 shrink-0 mt-0.5">
-                            <Sparkles className="w-3.5 h-3.5" />
-                          </div>
-                          <div className="leading-tight">
-                            <div className="font-bold text-slate-800">
-                              Free OTT App Access
-                            </div>
-                            <div className="text-[11px] text-slate-500">
-                              {pkg.peoTv.freeOttBonus.join(' • ')}
-                            </div>
-                          </div>
-                        </div>
-                      </div>
                       )}
                     </div>
 
@@ -669,7 +618,7 @@ export default function TrioBundledPackagesPage() {
                       {/* Quick Action Button */}
                       <button
                         onClick={() => {
-                          const ticketSnippet = `SERVICE: SLT FTTH Trio Bundle\nPACKAGE: ${pkg.name} (${pkg.code})\nMONTHLY RENTAL: ${formatLKR(pkg.pricing.priceWithTaxLkr)} (With Tax)\nQUOTA: ${pkg.broadband.anytimeQuotaGb} GB Anytime Data\n${pkg.broadband.unlimitedUploadData ? 'UPLOAD DATA: Unlimited\n' : ''}${pkg.broadband.youtubeSocialMediaQuotaGb != null ? `YOUTUBE & SOCIAL MEDIA: ${pkg.broadband.youtubeSocialMediaQuotaGb} GB\n` : ''}PEO TV: ${pkg.peoTv.channelCount} Channels\nVOICE: ${pkg.voice.sltToSltMinutes}\n${pkg.eStorageFreeGb != null ? `ESTORAGE: ${pkg.eStorageFreeGb} GB Free\n` : ''}COMMITMENT: ${pkg.commitmentMonths} Months\nEARLY TERMINATION: Confirm current fee with authorized retention/billing team before quoting`;
+                          const ticketSnippet = `SERVICE: SLT FTTH Trio Bundle\nPACKAGE: ${pkg.name} (${pkg.code})\nMONTHLY RENTAL: ${formatLKR(pkg.pricing.priceWithTaxLkr)} (With Tax)\nQUOTA: ${pkg.broadband.anytimeQuotaGb} GB Anytime Data\n${pkg.broadband.unlimitedUploadData ? 'UPLOAD DATA: Unlimited\n' : pkg.broadband.uploadQuotaGb != null ? `UPLOAD DATA: ${pkg.broadband.uploadQuotaGb} GB\n` : ''}${pkg.broadband.youtubeSocialMediaQuotaGb != null ? `YOUTUBE & SOCIAL MEDIA: ${pkg.broadband.youtubeSocialMediaQuotaGb} GB\n` : ''}PEO TV: ${pkg.peoTv.channelCount} Channels\nVOICE: ${pkg.voice.sltToSltMinutes}\n${pkg.eStorageFreeGb != null ? `ESTORAGE: ${pkg.eStorageFreeGb} GB Free\n` : ''}COMMITMENT: ${pkg.commitmentMonths} Months\nEARLY TERMINATION: Confirm current fee with authorized retention/billing team before quoting`;
                           copyToClipboard(ticketSnippet, `copy-${pkg.id}`);
                         }}
                         className="w-full py-2 px-3 bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-xs active:scale-98"
