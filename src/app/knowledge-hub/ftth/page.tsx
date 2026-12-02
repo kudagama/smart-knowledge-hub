@@ -68,10 +68,12 @@ const FTTH_CARDS = [
     cardBorder: 'border-cyan-200 hover:border-cyan-500 hover:shadow-cyan-500/15',
     route: '/knowledge-hub/ftth/broadband',
     ctaText: 'Open Broadband Services',
-    desc: 'Ultra high-speed GPON optical fiber transmission, Wi-Fi 2.4/5GHz dual-band, LOS Red fiber cut triage, and browsing speed throttling.',
+    desc: 'Fibre broadband NEW 2026 package catalog, composite tax reference, historical package archive, Wi-Fi issues, LOS Red triage and speed troubleshooting.',
     ruleCode: 'RULE_LOS_RED / RULE_UNLIMITED_SLOWNESS',
     targetGroup: 'AREA-CPE-MTCE / CEN-CSC-TECH',
     keyFeatures: [
+      'NEW 2026 Fibre package rentals and composite tax reference',
+      'OLD / Historical packages (verified archive only)',
       'Wi-Fi Not Working (PON Steady ON)',
       'Browsing Slow & FUP Bandwidth Throttling',
       'LOS Red Indicator (Fiber Cable Cut)',
@@ -138,7 +140,7 @@ const FTTH_CARDS = [
     ruleCode: 'RULE_TRIO_ACTIVATION_MIGRATION',
     targetGroup: 'CONTACT-CENTRE / CEN-CSC-UI',
     keyFeatures: [
-      'Trio Shine (100GB + 95 Ch + Free OTT)',
+      'Trio Shine (100GB + 75 Ch + source-referenced benefits)',
       'Trio Vibe & Vibe+ (Entertainment)',
       'Itemized Tax Matrix (CESS, TL, SSCL, VAT)',
       'Contact Centre 1212 SOP & Churn Rules'
