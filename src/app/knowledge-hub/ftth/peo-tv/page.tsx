@@ -135,7 +135,7 @@ ACTION TAKEN: Verified customer subscription date in I-Hub. Advised customer to 
                 <h3 className="text-lg font-black text-slate-900">PEO TV — New Connection Charges</h3>
                 <span className="rounded-full bg-purple-100 px-3 py-1 text-[10px] font-black text-purple-900">CHARGES BY CONNECTION TYPE</span>
               </div>
-              <p className="text-xs text-slate-600">Select the exact Fibre / Megaline service type. The older Rs. 10,990 unspecified reference is not used as a general PEO TV connection fee.</p>
+              <p className="text-xs text-slate-600">Select the exact Fibre / Megaline service type. Existing Fibre startup/PEO TV upgrade is Rs. 10,990 under the tariff circular; it is separate from the listed new-connection charges.</p>
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[700px] text-left text-xs">
                   <thead className="bg-purple-50 text-purple-950">
@@ -183,13 +183,13 @@ ACTION TAKEN: Verified customer subscription date in I-Hub. Advised customer to 
                     <a href={upgrade.circularUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-blue-700 underline">Circular {upgrade.circularNumber}</a>
                     <a href={upgrade.productInfoUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-blue-700 underline">Product Info — 06 Jul 2026</a>
                   </div>
-                  <p className="text-xs text-amber-900">Tax inclusion not specified. The older Rs. 10,000 FTTH startup reference is kept separately; verify which fee applies under current policy before quoting.</p>
+                  <p className="text-xs text-amber-900">Existing Fibre startup/PEO TV upgrade: Rs. 10,990 per the 2026 tariff circular. Rs. 10,000 is a superseded reference. Tax inclusion requires confirmation.</p>
                 </div>
               ))}
             </div>
             <div className="grid gap-3 sm:grid-cols-3">
               {[
-                {label:'Existing FTTH Startup Fee',value:`Rs. ${PEO_TV_POLICY.startupFee.amountLkr.toLocaleString('en-LK')}`,detail:'Existing FTTH customers • source effective date: ' + PEO_TV_POLICY.startupFee.effectiveFromAsProvided},
+                {label:'Existing Fibre PEO TV Startup Fee',value:`Rs. ${PEO_TV_POLICY.startupFee.amountLkr.toLocaleString('en-LK',{minimumFractionDigits:2,maximumFractionDigits:2})}`,detail:'Existing FTTH customers • Circular ' + PEO_TV_POLICY.startupFee.circularNumber},
                 {label:'Commitment Period',value:`${PEO_TV_POLICY.commitment.months} Months`,detail:'One year per supplied policy'},
                 {label:'Early Termination',value:`Rs. ${PEO_TV_POLICY.earlyTermination.amountLkr.toLocaleString('en-LK')}`,detail:'Per additional package — verify exact applicability'},
               ].map(item=>(
