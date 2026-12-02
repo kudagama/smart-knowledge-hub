@@ -36,6 +36,13 @@ import {
   Info
 } from 'lucide-react';
 
+// Direct commercial access: separate from fault triage and ticket workflows.
+const MEGALINE_COMMERCIAL_CARD = {
+  route: '/knowledge-hub/megaline/new-connections',
+  title: 'Megaline New Connections',
+  description: 'Connection and relocation charges, Freedom plans, My Phone, tax references and billing cycles.'
+};
+
 // 3 Core Megaline Service Domain Cards (Voice, Broadband, PEO TV)
 const MEGALINE_CARDS = [
   {
@@ -193,6 +200,20 @@ export default function MegalineServicesHubPage() {
           <span className="px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 border border-indigo-200 text-[10px] font-mono font-bold">
             VPI/VCI 8/36 (PEO TV)
           </span>
+        </div>
+      </div>
+
+      <div className="border-b border-emerald-100 bg-emerald-50 px-6 py-4">
+        <div className="mx-auto max-w-7xl">
+          <Link href={MEGALINE_COMMERCIAL_CARD.route}
+            className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-emerald-300 bg-white p-4 shadow-sm transition-all hover:border-emerald-500 hover:shadow-md">
+            <div className="space-y-1">
+              <span className="inline-block rounded-full bg-emerald-100 px-2.5 py-1 text-[10px] font-black text-emerald-900">PACKAGES & CHARGES</span>
+              <h2 className="text-base font-black text-slate-900">{MEGALINE_COMMERCIAL_CARD.title}</h2>
+              <p className="text-xs text-slate-600">{MEGALINE_COMMERCIAL_CARD.description}</p>
+            </div>
+            <span className="inline-flex items-center gap-2 text-xs font-black text-emerald-800">View New Connections <ArrowRight className="h-4 w-4" /></span>
+          </Link>
         </div>
       </div>
 
