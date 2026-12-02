@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { FIBRE_NEW_PACKAGES, FIBRE_OLD_PACKAGES, FIBRE_CATALOG_REVIEW, FIBRE_SOURCES } from '@/data/fibreBroadbandCatalog';
 import { Globe, ArrowLeft, ArrowRight, Grid } from 'lucide-react';
 
 export default function FTTHBroadbandPage() {
