@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { FTTH_VOICE_REFERENCE } from '@/data/ftthVoiceCatalog';
 import { Phone, ArrowLeft, ArrowRight, Grid } from 'lucide-react';
 
 export default function FTTHVoicePage() {
