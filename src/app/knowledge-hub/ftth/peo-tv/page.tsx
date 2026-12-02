@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { PEO_TV_POLICY } from '@/data/peoTvPolicy';
 import {
   Tv,
   ArrowLeft,
@@ -121,6 +122,82 @@ ACTION TAKEN: Verified customer subscription date in I-Hub. Advised customer to 
       {/* 4. MAIN CONTENT */}
       <div className="flex-1 p-6 md:p-8 space-y-6">
         <div className="max-w-5xl mx-auto space-y-6">
+
+          {/* Commercial packages and policies: structured SharePoint reference, separate from technical fault SOPs */}
+          <section className="space-y-5" aria-label="PEO TV packages charges and additional connections">
+            <div className="rounded-2xl border border-purple-200 bg-white p-5 shadow-sm">
+              <p className="text-xs uppercase tracking-widest font-black text-purple-700">FTTH PEO TV • Packages & Charges</p>
+              <h2 className="mt-1 text-xl font-black text-slate-900">PEO TV Service Information</h2>
+              <p className="mt-2 text-xs text-slate-600">Structured from supplied SharePoint reference. Confirm the effective fee and current package availability before providing a customer quotation.</p>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-3">
+              {[
+                {label:'Startup Fee',value:`Rs. ${PEO_TV_POLICY.startupFee.amountLkr.toLocaleString('en-LK')}`,detail:'Existing FTTH customers • source effective date: ' + PEO_TV_POLICY.startupFee.effectiveFromAsProvided},
+                {label:'Commitment Period',value:`${PEO_TV_POLICY.commitment.months} Months`,detail:'One year per supplied policy'},
+                {label:'Early Termination',value:`Rs. ${PEO_TV_POLICY.earlyTermination.amountLkr.toLocaleString('en-LK')}`,detail:'Per additional package — verify exact applicability'},
+              ].map(item=>(
+                <div key={item.label} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+                  <p className="text-[11px] font-bold uppercase tracking-wide text-slate-500">{item.label}</p>
+                  <p className="mt-2 text-2xl font-black text-purple-900">{item.value}</p>
+                  <p className="mt-1 text-xs text-slate-600">{item.detail}</p>
+                </div>
+              ))}
+            </div>
+            <div className="rounded-2xl border border-purple-200 bg-white p-5 space-y-4">
+              <div>
+                <h3 className="text-lg font-black text-slate-900">Optional HD & Channel Add-ons</h3>
+                <p className="text-xs text-slate-500">Charges below are source-listed amounts; additional taxes may apply.</p>
+              </div>
+              <div className="grid gap-4 md:grid-cols-2">
+                <div className="rounded-xl bg-purple-50 p-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <strong className="text-sm text-purple-900">Additional HD Pack ({PEO_TV_POLICY.additionalHdPack.channels} channels)</strong>
+                    <span className="font-black text-purple-900">Rs. {PEO_TV_POLICY.additionalHdPack.monthlyRentalLkr}/mo</span>
+                  </div>
+                  <ul className="mt-3 space-y-1 text-xs text-slate-700">
+                    {PEO_TV_POLICY.additionalHdPack.channelsListed.map(ch=><li key={ch.number}>{ch.name} — CH {ch.number}</li>)}
+                  </ul>
+                  <a className="mt-3 inline-block text-xs text-blue-700 underline" href={PEO_TV_POLICY.additionalHdPack.referenceUrl} target="_blank" rel="noopener noreferrer">HD Channel SharePoint reference</a>
+                </div>
+                <div className="rounded-xl bg-slate-50 p-4 space-y-3">
+                  <div className="flex justify-between gap-3"><strong className="text-sm">Star Sports HD Bouquet</strong><span className="font-black text-slate-800">Rs. {PEO_TV_POLICY.starSports.monthlyRentalLkr}</span></div>
+                  <p className="text-xs text-slate-600">Channels {PEO_TV_POLICY.starSports.channels.join(', ')} — confirm current lineup.</p>
+                  <h4 className="text-xs font-bold text-slate-800">HD A-la-carte channel charges</h4>
+                  <div className="grid grid-cols-2 gap-2 text-xs">
+                    {PEO_TV_POLICY.aLaCarte.map(item=><div key={item.channel} className="rounded-lg border bg-white p-2">CH {item.channel} — Rs. {item.amountLkr}</div>)}
+                  </div>
+                </div>
+              </div>
+              <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-900">
+                <strong>Siyatha TV HD — CH {PEO_TV_POLICY.siyathaHd.channel}</strong>: Free for {PEO_TV_POLICY.siyathaHd.freeFor}. Not included in the optional HD pack.
+              </div>
+              <div className="rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-950">
+                <strong>OLD / Ended Promotion (30 Sep 2021):</strong> Free HBO HD and KBS World offer ended. Historical channels: {PEO_TV_POLICY.endedPromotion.channels.map(ch=>`${ch.name} (CH ${ch.number})`).join(', ')}. Do not quote as current free channels.
+              </div>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4">
+              <h3 className="text-lg font-black text-slate-900">Additional PEO TV Connections — Smartline</h3>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                <div className="rounded-xl bg-blue-50 p-3"><p className="text-xs text-blue-700">Maximum connections</p><strong className="text-xl">{PEO_TV_POLICY.additionalConnections.maximumTotalIncludingPrimary}</strong><p className="text-xs">1 primary + 2 additional</p></div>
+                <div className="rounded-xl bg-blue-50 p-3"><p className="text-xs text-blue-700">Per additional connection</p><strong className="text-xl">Rs. {PEO_TV_POLICY.additionalConnections.standardOneTimeLkr.toLocaleString('en-LK')}</strong><p className="text-xs">Standard fee (01 Nov 2022)</p></div>
+                <div className="rounded-xl bg-blue-50 p-3"><p className="text-xs text-blue-700">Monthly rental discounts</p><strong className="text-xl">15% / 30%</strong><p className="text-xs">Depends on package tier</p></div>
+              </div>
+              {PEO_TV_POLICY.additionalConnectionDiscounts.map(group=>(
+                <div key={group.discountPercent} className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs">
+                  <strong className="text-slate-900">{group.discountPercent}% off standard monthly rental</strong>
+                  <p className="mt-1 text-slate-600">{group.packages.join(' • ')}</p>
+                </div>
+              ))}
+              <div className="space-y-2 text-xs text-slate-700">
+                <p><strong>CRM service names:</strong> {PEO_TV_POLICY.additionalConnections.secondaryIds.join(' and ')}</p>
+                <p>For two Smartline voice numbers, use the primary telephone number to create additional services.</p>
+                <p>On deletion, remove secondary PEO TV services first. Staff PEO TV packages cannot be provisioned as additional connections. Peo Uthayam is not available via Smartline.</p>
+                <p>VOD and extra subscribed channels incur separate charges; government taxes may apply.</p>
+              </div>
+              <div className="rounded-xl bg-amber-50 p-3 text-xs text-amber-900"><strong>OLD promotion:</strong> Regional Rs. 3,000 connection promotional rate is struck through in source; do not use as a current rate.</div>
+              <a href={PEO_TV_POLICY.packageCatalogUrl} target="_blank" rel="noopener noreferrer" className="text-xs font-bold text-blue-700 underline">Official PEO TV package rental list</a>
+            </div>
+          </section>
 
           {/* Triage Rule Banner */}
           <div className="bg-white rounded-2xl border border-purple-200 p-5 shadow-xs flex flex-wrap items-center justify-between gap-4">
