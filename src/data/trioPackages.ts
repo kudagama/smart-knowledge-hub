@@ -62,6 +62,8 @@ export interface TrioPackage {
     anytimeQuotaGb: number;
     /** Separate from download quota; listed explicitly only when supported by source. */
     uploadQuotaGb?: number | null;
+    unlimitedUploadData?: boolean;
+    youtubeSocialMediaQuotaGb?: number | null;
     freeNightTime: boolean;
     nightQuotaDesc: string;
     uploadSpeed: string;
@@ -80,6 +82,7 @@ export interface TrioPackage {
     sltToSltMinutes: string;
     otherNetworkTariff: string;
   };
+  eStorageFreeGb?: number | null;
   commitmentMonths: number;
   earlyTerminationFeeLkr: number;
   highlights: string[];
@@ -194,6 +197,8 @@ export const TRIO_PACKAGES: TrioPackage[] = [
     broadband: {
       anytimeQuotaGb: 100,
       uploadQuotaGb: null,
+      unlimitedUploadData: true,
+      youtubeSocialMediaQuotaGb: 25,
       freeNightTime: true,
       nightQuotaDesc: 'Unlimited Free Night-Time Data (00:00 - 07:00)',
       uploadSpeed: 'Unlimited High-Speed Optical Uploads',
@@ -212,14 +217,16 @@ export const TRIO_PACKAGES: TrioPackage[] = [
       sltToSltMinutes: 'Unlimited Free Calls (SLT-to-SLT Wireline)',
       otherNetworkTariff: 'Standard TRCSL Approved Off-Net Rate (Rs. 1.50/min)'
     },
+    eStorageFreeGb: 50,
     commitmentMonths: 12,
     earlyTerminationFeeLkr: 1000.00,
     highlights: [
-      '100 GB Anytime Data + Free Night Time Data',
-      '75 PEO TV Channels (provided SharePoint screenshot; recheck current lineup)',
-      'Free Voice Line Rental & Unlimited SLT-to-SLT calls',
-      'Free OTT Platform Access (PEO Mobile & Lionsgate/HBO)',
-      'Single Consolidated Monthly Bill with bundled savings'
+      'Unlimited Upload Data',
+      'Unlimited Voice Calls (see voice eligibility and on-net terms)',
+      '100 GB Anytime Data',
+      'YouTube and Social Media 25 GB',
+      'PEO TV 75 Channels',
+      'EStorage 50 GB Free'
     ],
     bestFor: 'Power users, digital families, HD entertainment & home-office professionals'
   },
@@ -544,6 +551,7 @@ export const TRIO_TAX_REFERENCE = {
 export const TRIO_REFERENCE_REVIEW = {
   source: 'User-provided SharePoint Trio Bundled Packages screenshot',
   status: 'Historical reference — current tariff confirmation pending',
+  benefitUpdate: 'Trio Shine benefits supplied by user on 2026-12-02: unlimited upload data, unlimited voice calls, 100GB anytime, 25GB YouTube/social media, 75 PEO TV channels, 50GB free EStorage. Verify scope and current eligibility.',
   snapshotNotes: [
     'Shine 100GB anytime, unlimited upload, 75 PEO TV channels, Rs. 4,950 base.',
     'Vibe+ 40GB anytime, 40GB upload, 90 PEO TV channels, Rs. 4,100 base.',
@@ -780,6 +788,24 @@ export const TRIO_COMPARISON_MATRIX: TrioComparisonRow[] = [
     tooltip: 'High-speed GPON optical data quota usable anytime 24/7.'
   },
   {
+    featureName: 'YouTube and Social Media Quota',
+    category: 'INTERNET',
+    shine: '25 GB',
+    vibePlus: 'Not specified in supplied Shine reference',
+    vibe: 'Not specified in supplied Shine reference',
+    pet: 'Not specified',
+    tooltip: 'Additional Shine allowance, reported by the user; verify eligible apps and whether it is separate from Anytime quota.'
+  },
+  {
+    featureName: 'Free EStorage',
+    category: 'INTERNET',
+    shine: '50 GB Free',
+    vibePlus: 'Not specified',
+    vibe: 'Not specified',
+    pet: 'Not specified',
+    tooltip: 'EStorage capacity reported for Trio Shine; confirm account activation conditions.'
+  },
+  {
     featureName: 'Free Night-Time Data',
     category: 'INTERNET',
     shine: 'Unlimited (00:00 - 07:00)',
@@ -890,7 +916,9 @@ SLT Trio is a unified "Triple Play" (3-in-1) subscription combining FTTH Voice T
    - Effective Tax Rate: 28.74% (Total Tax: Rs. 1,422.48)
    - Tax Breakdown: CESS 2.04% (Rs. 100.98), TL 4.34% (Rs. 214.63), SSCL 2.56% (Rs. 134.80), VAT 18.00% (Rs. 972.07)
    - Component Allocation: Broadband Rs. 3,347.43 (67.62%), Line Rental Rs. 600.96 (12.14%), PEO TV Rs. 801.28 (16.19%), Digital Rs. 200.32 (4.05%)
-   - Specs: 100 GB Anytime Data + Free Night Time Data (00:00-07:00), 75 PEO TV Channels, Free OTT (PEO Mobile + Lionsgate/HBO), Free Voice Line Rental & Unlimited SLT-to-SLT calls.
+   - Included benefits (user-supplied): Unlimited Upload Data; Unlimited Voice Calls (current knowledge indicates SLT-to-SLT wireline scope; verify other networks); 100 GB Anytime Data; YouTube and Social Media 25 GB; PEO TV 75 Channels; EStorage 50 GB Free.
+   - Additional source notes: Free Night Time Data (00:00-07:00), PEO Mobile and OTT bonuses listed in the existing catalog; recheck current eligibility and availability.
+   - Do not equate unlimited upload allowance with a guaranteed upload speed, or assume social-media quota is unrestricted general data.
 
 2. **Trio Vibe Plus (Vibe+)**
    - Base Price: Rs. 4,100/= (without tax)
