@@ -6,6 +6,7 @@ import {
   TRIO_COMPARISON_MATRIX,
   TRIO_AI_SYSTEM_CONTEXT,
   TRIO_REFERENCE_REVIEW,
+  TRIO_TAX_REFERENCE,
   getTrioPackageById
 } from '@/data/trioPackages';
 
@@ -61,7 +62,9 @@ export async function GET(request: NextRequest) {
         query: { package: pkgParam }
       },
       package: pkg,
-      referenceReview: TRIO_REFERENCE_REVIEW
+      referenceReview: TRIO_REFERENCE_REVIEW,
+    taxReference: TRIO_TAX_REFERENCE,
+      taxReference: TRIO_TAX_REFERENCE
     });
   }
 
@@ -117,7 +120,8 @@ export async function GET(request: NextRequest) {
       effectiveTaxRate: `${p.pricing.effectiveTaxRatePercentage}%`,
       totalTaxAmount: p.pricing.totalTaxLkr,
       statutoryTaxBreakdown: p.pricing.taxBreakdown,
-      serviceAllocations: p.pricing.serviceBreakdowns
+      serviceAllocations: p.pricing.serviceBreakdowns,
+      roundingNote: 'Source allocation rows may differ by LKR 0.01 from summed rounded component taxes; package total is taken from the supplied reference table.'
     }));
   }
   if (section === 'all' || section === 'sops') {
