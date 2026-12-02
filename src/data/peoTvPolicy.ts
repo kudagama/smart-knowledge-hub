@@ -19,7 +19,7 @@ export const PEO_TV_POLICY = {
       productInfoDate: '2026-07-06',
       productInfoUrl: 'https://sltcomlk.sharepoint.com/:i:/s/KnowledgeHub/IQA7yO0NkDXBTZg_3M0OmzAxAUg__FXHMesBc9nkYjL5c8g?e=wO7Jsg',
       taxStatus: 'Tax inclusion not specified in supplied upgrade table',
-      notes: 'This is an upgrade charge for an EXISTING line, not a PEO TV new-connection fee. A separate SharePoint excerpt lists Rs. 10,000 startup for existing FTTH; verify which charge applies and whether the policy supersedes the earlier amount.'
+      notes: 'This is an upgrade charge for an EXISTING line, not a PEO TV new-connection fee. For Existing Fibre this is the current source-confirmed startup fee per user correction. The older Rs. 10,000 SharePoint startup figure is kept only as superseded history.'
     }
   ],
   newConnectionCharges: [
@@ -58,7 +58,14 @@ export const PEO_TV_POLICY = {
   ],
   newConnectionChargesSource: 'User-provided SharePoint PEO TV Connection Charges table',
   newConnectionTaxStatus: 'Not explicitly specified in provided connection charge table; confirm tax inclusion and current applicability before quoting.',
-  startupFee: { amountLkr: 10000, appliesTo: 'Existing FTTH customers', effectiveFromAsProvided: '05/17/2026', note: 'Source gives date in MM/DD/YYYY; confirm with policy owner before quoting.' },
+  startupFee: {
+    amountLkr: 10990,
+    appliesTo: 'Existing Fibre (FTTH) customers adding PEO TV',
+    circularNumber: 'SLT/Tariff-2026/05',
+    productInfoDate: '2026-07-06',
+    supersededReference: { amountLkr: 10000, effectiveFromAsProvided: '05/17/2026' },
+    note: 'User clarified Rs. 10,990 is the Existing Fibre startup/PEO TV upgrade charge. Rs. 10,000 was a prior SharePoint reference; do not quote as current. Confirm tax treatment.'
+  },
   commitment: { months: 12 },
   earlyTermination: { amountLkr: 2500, basis: 'per additional package', note: 'Source states Rs. 2,500 per additional package. Verify applicability and calculation before quoting.' },
   additionalHdPack: { channels: 4, monthlyRentalLkr: 200, optional: true,
