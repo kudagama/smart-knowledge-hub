@@ -605,7 +605,7 @@ ACTION: Execute package upgrade in CRM. Prorate billing from execution date.`
     description: 'Requests to downgrade from Trio Shine to lower packages, or to drop Triple Play back to Double Play (removing PEO TV), must be transferred to the TCV Retention Team to offer tailored customer retention benefits.',
     eligibility: 'Subscribers requesting downward package revision or bundle removal.',
     actionRequired: 'Do NOT immediately disconnect! Probe reason for downgrade. Transfer call or forward case to TCV retention desk. If subscriber insists after TCV engagement, inform about Early Termination fee if within 12 months.',
-    earlyTerminationPolicy: 'Rs. 1,000/- + relevant taxes charged if disconnected or downgraded before 12 months commitment.',
+    earlyTerminationPolicy: 'Policy conflict: verify with RTOM/TCV before quoting any termination or downgrade fee.',
     ttTemplate: `SERVICE: Trio Downgrade / Churn Prevention
 SUBSCRIBER: [SLT_NUMBER]
 REASON: Customer requested downgrade from [TRIO_PACKAGE] to Double Play.
@@ -618,8 +618,8 @@ DISPATCH: Escalated to TCV Retention Desk for customer consultation and retentio
     channel: 'CRM_CLOG',
     description: 'All Trio bundled packages carry a mandatory 1-year (12-month) service commitment. If the customer terminates the package or drops below Trio tier before 12 months, an Early Termination Fee is enforced.',
     eligibility: 'Accounts active less than 365 days from Trio contract initiation date.',
-    actionRequired: 'Verify contract start date in MINT CRM. If < 12 months: formally notify customer that Early Termination fee of Rs. 1,000 + relevant taxes will be billed on the next invoice.',
-    earlyTerminationPolicy: 'Flat fee of Rs. 1,000/- + applicable statutory taxes (effective total ~Rs. 1,300+ depending on tax composition).'
+    actionRequired: 'Verify contract start date in MINT CRM and refer the early termination fee to current authorized TCV/RTOM/billing policy before quoting. Historical sources conflict on the applicable calculation.',
+    earlyTerminationPolicy: 'UNVERIFIED: Existing KB claimed Rs. 1,000 + taxes flat; SharePoint screenshot instead shows Voice Rs. 1,000 per remaining month and PEO TV Rs. 2,500 one-time. Obtain current written policy.'
   }
 ];
 
@@ -681,12 +681,12 @@ export const TRIO_FAQS: TrioFaqItem[] = [
   {
     id: 'faq-05',
     question: 'What is the early termination fee if a customer disconnects or downgrades from FTTH Trio before 1 year?',
-    answer: 'As stated in the official customer subscription agreement, an Early Termination Fee of Rs. 1,000/- plus relevant statutory taxes is charged to the customer on their next C-Log/CRM billing statement if the package is terminated or downgraded before the 12-month commitment completes.',
+    answer: 'Policy conflict requiring verification: the Knowledge Hub previously listed Rs. 1,000 plus taxes, while a user-supplied historical SharePoint page lists voice Rs. 1,000 per remaining month plus PEO TV Rs. 2,500 one-time. Confirm current fees with the responsible retention/billing team before quoting.',
     author: 'Eroshana Rathnayake',
     role: 'Senior Executive - Broadband & VAS Knowledge Hub',
     date: '2026-02-15',
     category: 'TERMINATION',
-    verified: true
+    verified: false
   },
   {
     id: 'faq-06',
@@ -879,7 +879,7 @@ SLT Trio is a unified "Triple Play" (3-in-1) subscription combining FTTH Voice T
    - Effective Tax Rate: 32.98% (Total Tax: Rs. 1,352.07)
    - Tax Breakdown: CESS 2.04% (Rs. 83.64), TL 7.84% (Rs. 321.43), SSCL 2.56% (Rs. 115.33), VAT 18.00% (Rs. 831.67)
    - Component Allocation: Broadband Rs. 2,000.00 (48.78%), Line Rental Rs. 600.00 (14.63%), PEO TV Rs. 1,500.00 (36.59%)
-   - Specs: 70 GB Anytime Data + Free Night Time Data, 90 PEO TV Channels, Free PEO Mobile, Free Line Rental & Unlimited SLT-to-SLT calls.
+   - Specs: 40 GB Anytime Data + 40 GB Upload Data (historical screenshot) + Free Night Time Data, 90 PEO TV Channels, Free PEO Mobile, Free Line Rental & Unlimited SLT-to-SLT calls.
 
 3. **Trio Vibe**
    - Base Price: Rs. 3,530/= (without tax)
@@ -887,17 +887,18 @@ SLT Trio is a unified "Triple Play" (3-in-1) subscription combining FTTH Voice T
    - Effective Tax Rate: 30.84% (Total Tax: Rs. 1,088.51)
    - Tax Breakdown: CESS 2.04% (Rs. 72.01), TL 6.07% (Rs. 214.28), SSCL 2.56% (Rs. 97.70), VAT 18.00% (Rs. 704.52)
    - Component Allocation: Broadband Rs. 2,130.00 (60.34%), Line Rental Rs. 600.00 (17.00%), PEO TV Rs. 800.00 (22.66%)
-   - Specs: 40 GB Anytime Data + Free Night Time Data, 70 PEO TV Channels, Free PEO Mobile, Free Line Rental & Unlimited SLT-to-SLT calls.
+   - Specs: 40 GB Anytime Data + 40 GB Upload Data (historical screenshot) + Free Night Time Data, 75 PEO TV Channels, Free PEO Mobile, Free Line Rental & Unlimited SLT-to-SLT calls.
 
 4. **Trio Pet (Legacy / Discontinued)**
    - Base Price: Rs. 1,890/= | With Tax: Rs. 2,572.91
+   - Historical screenshot: 12GB Anytime + 12GB upload + 75 PEO TV channels; stopped new activations from 27 May 2024.
    - Status: Discontinued. Not available for new orders.
 
 ## Key Operational & Contact Center Rules (Triage SOPs)
 - **Eligibility:** Available on SLT Fibre (FTTH). Megaline (Copper/PSTN) users can obtain Trio by upgrading to FTTH.
 - **Activation Channels:** Contact Centre (1212) can directly process new Trio activations and migrations from Single/Double play.
 - **Upgrades:** Subscribing up to a higher Trio plan (e.g. Vibe to Shine) can be completed over the phone via 1212 with zero penalty.
-- **Downgrades & Cancellation:** Must be routed through the TCV Customer Retention desk. If processed before the 12-month commitment expires, an Early Termination Fee of Rs. 1,000/- + applicable taxes is charged in C-Log/CRM.
+- **Downgrades & Cancellation:** Must be routed through the TCV Customer Retention desk. For termination before the 12-month commitment expires, the old Rs. 1,000 + taxes statement conflicts with the historical SharePoint screenshot (voice Rs. 1,000 per remaining month plus PEO TV Rs. 2,500 once). Do NOT quote either amount as current without checking authorized policy.
 - **Commitment Period:** Mandatory 12 months (1 year). No termination fee applies after 1 year.
 - **Tax Policy Note:** Telecommunication Levy (TL 15%) is legally applied only to Voice Line Rental and PEO TV, not Broadband data. This produces varying effective bundle tax rates (28.74% to 32.98%).
 `.trim();
