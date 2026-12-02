@@ -41,6 +41,7 @@ import {
   TRIO_OPERATIONAL_SOPS,
   TRIO_FAQS,
   TRIO_COMPARISON_MATRIX,
+  TRIO_TAX_REFERENCE,
   TRIO_AI_SYSTEM_CONTEXT,
   TrioPackage,
   formatLKR
@@ -784,7 +785,7 @@ export default function TrioBundledPackagesPage() {
                     Official Telecommunication Tax Breakdown Matrix
                   </h2>
                   <p className="text-xs text-slate-500">
-                    Source: <span className="font-mono font-medium text-slate-700">Trio Taxes-V2-Adjust.xlsx</span> (Curated for Customer Care &amp; Billing Audits)
+                    Tax allocation source: <span className="font-medium text-slate-700">User-provided Trio CESS / TL / SSCL / VAT table</span> (reference values; confirm effective tariff dates)
                   </p>
                 </div>
 
@@ -793,6 +794,14 @@ export default function TrioBundledPackagesPage() {
                     Statutory Taxes: CESS 2.04% | TL 15% | SSCL 2.56% | VAT 18%
                   </span>
                 </div>
+              </div>
+
+              <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-xs text-amber-950">
+                <p className="font-bold">Tax allocation reconciliation</p>
+                <p className="mt-1">Values below follow the provided tax reference table. A few rounded row components differ from the stated package totals by Rs. 0.01. Always use the package-level stated total and verify effective billing rates before quoting.</p>
+                <ul className="mt-2 list-disc pl-5 space-y-1">
+                  {TRIO_TAX_REFERENCE.notes.map((note) => <li key={note}>{note}</li>)}
+                </ul>
               </div>
 
               {/* Explanatory Note on Differential Tax Rates */}
