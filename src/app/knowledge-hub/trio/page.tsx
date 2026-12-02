@@ -514,7 +514,29 @@ export default function TrioBundledPackagesPage() {
                         </div>
                       </div>
 
-                      {/* Core Specs Pillar Grid */}
+                      {/* Shine has six benefits, as confirmed by the supplied plan list. */}
+                      {pkg.id === 'trio-shine' ? (
+                        <div className="pt-4 space-y-3">
+                          {[
+                            { icon: Wifi, label: 'Unlimited Upload Data', detail: 'Upload allowance; not a guaranteed upload speed', color: 'bg-blue-50 text-blue-700' },
+                            { icon: Phone, label: 'Unlimited Voice Calls', detail: pkg.voice.sltToSltMinutes + ' (other networks subject to tariff)', color: 'bg-emerald-50 text-emerald-700' },
+                            { icon: Wifi, label: `${pkg.broadband.anytimeQuotaGb} GB Anytime Data`, detail: 'Anytime broadband allowance', color: 'bg-sky-50 text-sky-700' },
+                            { icon: Sparkles, label: `YouTube and Social Media ${pkg.broadband.youtubeSocialMediaQuotaGb} GB`, detail: 'Eligible apps and usage rules require confirmation', color: 'bg-amber-50 text-amber-700' },
+                            { icon: Tv, label: `PEO TV ${pkg.peoTv.channelCount} Channels`, detail: 'TV channel lineup subject to current availability', color: 'bg-purple-50 text-purple-700' },
+                            { icon: Layers, label: `EStorage ${pkg.eStorageFreeGb} GB Free`, detail: 'Free cloud storage allowance', color: 'bg-cyan-50 text-cyan-700' }
+                          ].map(({ icon: BenefitIcon, label, detail, color }) => (
+                            <div key={label} className="flex items-start gap-2.5 text-xs">
+                              <div className={`p-1.5 rounded-md shrink-0 mt-0.5 ${color}`}>
+                                <BenefitIcon className="w-3.5 h-3.5" />
+                              </div>
+                              <div className="leading-tight">
+                                <div className="font-bold text-slate-800">{label}</div>
+                                <div className="text-[11px] text-slate-500">{detail}</div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
                       <div className="pt-4 space-y-2.5">
                         
                         {/* 1. Broadband Quota */}
@@ -583,6 +605,7 @@ export default function TrioBundledPackagesPage() {
                           </div>
                         </div>
                       </div>
+                      )}
                     </div>
 
                     {/* Expandable Itemized Tax Breakdown Accordion */}
@@ -646,7 +669,7 @@ export default function TrioBundledPackagesPage() {
                       {/* Quick Action Button */}
                       <button
                         onClick={() => {
-                          const ticketSnippet = `SERVICE: SLT FTTH Trio Bundle\nPACKAGE: ${pkg.name} (${pkg.code})\nMONTHLY RENTAL: ${formatLKR(pkg.pricing.priceWithTaxLkr)} (With Tax)\nQUOTA: ${pkg.broadband.anytimeQuotaGb} GB Anytime Data + Night Bonus\nPEO TV: ${pkg.peoTv.channelCount} Channels\nVOICE: Unlimited SLT-to-SLT calls\nCOMMITMENT: 12 Months (Early termination fee Rs. 1000 + taxes)`;
+                          const ticketSnippet = `SERVICE: SLT FTTH Trio Bundle\nPACKAGE: ${pkg.name} (${pkg.code})\nMONTHLY RENTAL: ${formatLKR(pkg.pricing.priceWithTaxLkr)} (With Tax)\nQUOTA: ${pkg.broadband.anytimeQuotaGb} GB Anytime Data\n${pkg.broadband.unlimitedUploadData ? 'UPLOAD DATA: Unlimited\\n' : ''}${pkg.broadband.youtubeSocialMediaQuotaGb != null ? `YOUTUBE & SOCIAL MEDIA: ${pkg.broadband.youtubeSocialMediaQuotaGb} GB\\n` : ''}PEO TV: ${pkg.peoTv.channelCount} Channels\nVOICE: ${pkg.voice.sltToSltMinutes}\n${pkg.eStorageFreeGb != null ? `ESTORAGE: ${pkg.eStorageFreeGb} GB Free\\n` : ''}COMMITMENT: ${pkg.commitmentMonths} Months\nEARLY TERMINATION: Confirm current fee with authorized retention/billing team before quoting`;
                           copyToClipboard(ticketSnippet, `copy-${pkg.id}`);
                         }}
                         className="w-full py-2 px-3 bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-xs active:scale-98"
