@@ -4,13 +4,24 @@
 export const PEO_TV_POLICY = {
   source: 'User-provided SharePoint: FTTH PEOTV Packages',
   reviewedAt: '2026-12-02',
-  // User previously supplied Rs. 10,990 for an unspecified PEO TV new connection.
-  // Do not use it as a generic quote: later SharePoint table specifies different
-  // new-connection charges by technology and service bundle.
-  unclassifiedNewConnectionReference: {
-    amountLkr: 10990, status: 'NEEDS_SCOPE_VERIFICATION',
-    note: 'Earlier user-provided Rs. 10,990 amount has no identified connection type; not the default fee.'
-  },
+  // Upgrade for an EXISTING Fibre / Megaline connection (not a new line).
+  upgradeCharges: [
+    {
+      id: 'existing-fibre-megaline-peo-tv-upgrade',
+      name: 'PEO TV – Existing Fibre / Existing Megaline',
+      appliesTo: ['Existing Fibre','Existing Megaline'],
+      services: ['PEO TV'],
+      cpe: ['Fibre ONT / ADSL Router','PEO TV STB'],
+      amountLkr: 10990,
+      reference: 'Upgrade Charge',
+      circularNumber: 'SLT/Tariff-2026/05',
+      circularUrl: 'https://sltcomlk.sharepoint.com/:b:/s/KnowledgeHub/IQD7XcloAl5OS5j8MCrQJ3NLAUFuspKGaRBNI2YYQwwANtg?e=t0TtK5',
+      productInfoDate: '2026-07-06',
+      productInfoUrl: 'https://sltcomlk.sharepoint.com/:i:/s/KnowledgeHub/IQA7yO0NkDXBTZg_3M0OmzAxAUg__FXHMesBc9nkYjL5c8g?e=wO7Jsg',
+      taxStatus: 'Tax inclusion not specified in supplied upgrade table',
+      notes: 'This is an upgrade charge for an EXISTING line, not a PEO TV new-connection fee. A separate SharePoint excerpt lists Rs. 10,000 startup for existing FTTH; verify which charge applies and whether the policy supersedes the earlier amount.'
+    }
+  ],
   newConnectionCharges: [
     {
       id:'fibre-triple-play', name:'Fibre Triple Play – PEO TV',
