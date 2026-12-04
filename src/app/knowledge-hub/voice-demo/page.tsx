@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft, ArrowRight, AudioLines, BookOpen, Check, CheckCircle2,
-  Clock3, Copy, Headphones, Mic, MicOff, Pause, Radio, RotateCcw,
+  Copy, Headphones, Mic, MicOff, Pause, Radio, RotateCcw,
   Send, ShieldCheck, Sparkles, Volume2, VolumeX, Waves,
 } from "lucide-react";
 import st from "./voice-demo.module.css";
@@ -250,7 +250,7 @@ export default function VoiceDemo() {
               {error&&<div role="alert" className={st.error}>{error}</div>}
               <form onSubmit={e=>{e.preventDefault();void submit(question);}} className={st.inputBox}>
                 <button type="button" aria-label={listening?"Stop microphone":"Start microphone"} title={listening?"Stop microphone":"Start microphone"} onClick={toggleMic} className={st.ghost} disabled={busy} style={{color:listening?"#ff9ba8":"#adabf8",padding:10}}>{listening?<MicOff size={17}/>:<Mic size={17}/>}</button>
-                <input value={question} onChange={e=>setQuestion(e.target.value)} maxLength={500} placeholder="Ask anything about our services…" aria-label="Ask a knowledge question" disabled={busy}/>
+                <input value={question} onChange={e=>setQuestion(e.target.value)} maxLength={500} placeholder="Ask about Trio, Fibre, Voice or PEO TV…" aria-label="Ask a knowledge question" disabled={busy}/>
                 <button className={st.send} aria-label="Send" type="submit" disabled={!question.trim()||busy}><Send size={17}/></button>
               </form>
               <div className={st.miniInput}><span>{supported?"Microphone ready in this browser":"Use text or scenarios if speech isn't supported"}</span><span>English demo · No customer data</span></div>
@@ -274,7 +274,7 @@ export default function VoiceDemo() {
           </section>
           <section className={st.panel+" "+st.lowerPanel}>
             <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:10}}>
-              <div><h2 className={st.sectionTitle}>Knowledge insights</h2><p className={st.subtle}>Verified context from your catalog</p></div>
+              <div><h2 className={st.sectionTitle}>Knowledge insights</h2><p className={st.subtle}>Source-linked context from your catalog</p></div>
               <BookOpen size={19} color="#b8a5ff"/>
             </div>
             {current ? <div className={st.insight}>
