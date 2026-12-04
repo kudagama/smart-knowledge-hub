@@ -4,8 +4,8 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft, ArrowRight, AudioLines, BookOpen, Check, ChevronRight, CircleHelp,
-  ClipboardCopy, Headphones, Keyboard, Mic, MicOff, Pause, Play, Radio,
-  RotateCcw, Send, ShieldCheck, Sparkles, Volume2, VolumeX, Waves, Zap
+  ClipboardCopy, Headphones, Keyboard, Mic, MicOff, Radio,
+  RotateCcw, Send, ShieldCheck, Sparkles, Volume2, VolumeX, Waves
 } from "lucide-react";
 
 type KnowledgeMatch = {
@@ -139,7 +139,7 @@ export default function VoiceDemoPage() {
             </div>
           </div>
           <div className="flex flex-wrap gap-2">
-            <span className="flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-2 text-[11px] font-bold text-emerald-300"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400"/> Knowledge API ready</span>
+            <span className="flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-2 text-[11px] font-bold text-emerald-300"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400"/> Knowledge catalog • demo</span>
             <span className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-2 text-[11px] font-bold text-slate-300"><ShieldCheck className="h-3.5 w-3.5"/> Interactive demo • No live call access</span>
           </div>
         </header>
