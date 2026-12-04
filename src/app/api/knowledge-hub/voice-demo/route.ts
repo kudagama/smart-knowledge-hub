@@ -80,7 +80,6 @@ function resolve(question:string): KnowledgeMatch {
       points:['Circular '+PEO_TV_POLICY.startupFee.circularNumber,'Date referenced: '+PEO_TV_POLICY.startupFee.productInfoDate,'Tax inclusion requires verification'],
       source:'PEO TV tariff circular reference',sourceUrl:base+'/ftth/peo-tv',
       dateNote:'Current tariff applicability requires authorized verification.',confidence:'MATCHED_SOURCE'};
-    }
     return {
       intent:'SERVICE_OVERVIEW',category:'PEO TV',title:'PEO TV — service overview',
       answer:'PEO TV includes Live TV, Catch-Up TV, video-on-demand options and optional HD channel bundles, subject to the selected plan.',
