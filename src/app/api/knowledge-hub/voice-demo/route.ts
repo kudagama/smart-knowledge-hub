@@ -21,7 +21,7 @@ function resolve(question:string): KnowledgeMatch {
   const base='/knowledge-hub';
   // Specific tariff intent must win before generic "fiber", "voice" or fault
   // keywords. A customer asking for call charges is NOT reporting an LOS fault.
-  const asksCalls=/(?:call(?:ing)?|voice|telephone|phone|landline)[\\s-]*(?:charges?|rates?|tariffs?|costs?|prices?)|(?:charges?|rates?|tariffs?|costs?|prices?)[\\s-]*(?:for\\s+)?(?:call(?:ing)?|voice|telephone|phone|landline)/i.test(q)
+  const asksCalls=/(?:call(?:ing)?|voice|telephone|phone|landline)[\s-]*(?:charges?|rates?|tariffs?|costs?|prices?)|(?:charges?|rates?|tariffs?|costs?|prices?)[\s-]*(?:for\s+)?(?:call(?:ing)?|voice|telephone|phone|landline)/i.test(q)
     || (has('on-net','off-net','on net','off net') && has('fiber','fibre','ftth','voice'));
   const refersToFibre=has('fiber','fibre','ftth','optical','smartline');
   const refersToMegaline=has('megaline','copper','adsl');
