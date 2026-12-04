@@ -53,6 +53,7 @@ import {
   Clock,
   RotateCcw,
   Volume2,
+  AudioLines,
   Signal
 } from 'lucide-react';
 
@@ -463,6 +464,11 @@ export default function KnowledgeHubPage() {
         </div>
 
         <div className="flex items-center gap-3">
+          <Link href="/knowledge-hub/voice-demo" className="group inline-flex items-center gap-2 rounded-lg border border-cyan-300/40 bg-cyan-300/20 px-3 py-1.5 text-[11px] font-black text-white shadow-sm transition-colors hover:bg-cyan-300/30">
+            <AudioLines className="h-4 w-4 text-cyan-100" />
+            <span>Voice Demo</span>
+            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+          </Link>
           <Link
             href="/knowledge-hub/faq"
             className="px-3 py-1 rounded-md bg-white/10 hover:bg-white/20 border border-white/20 text-[11px] font-bold text-white transition-all flex items-center gap-1.5 shadow-2xs"
