@@ -30,7 +30,7 @@ const PRESETS = [
   { id: "trio", title: "Trio Shine package", sub: "Benefits & pricing", prompt: "What are the benefits and price of Trio Shine?", icon: Sparkles },
   { id: "peo", title: "PEO TV connection", sub: "Upgrade charges", prompt: "What is the existing Fibre PEO TV upgrade fee?", icon: Radio },
   { id: "fibre", title: "Unlimited Home", sub: "Broadband details", prompt: "Tell me about the Fibre Unlimited Home broadband package", icon: Waves },
-  { id: "calling", title: "Calling charges", sub: "Megaline voice rates", prompt: "What are the Megaline calling charges?", icon: Headphones },
+  { id: "calling", title: "Fibre call charges", sub: "FTTH Voice • on-net / off-net", prompt: "Fiber call charges", icon: Headphones },
 ] as const;
 
 const waveBars = [10,17,23,12,28,41,21,35,17,47,32,18,43,29,54,24,39,20,46,26,55,34,19,40,29,48,22,35,16,26,12];
