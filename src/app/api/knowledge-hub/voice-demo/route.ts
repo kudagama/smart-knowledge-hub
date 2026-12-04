@@ -3,6 +3,7 @@ import { TRIO_PACKAGES } from '@/data/trioPackages';
 import { FIBRE_NEW_PACKAGES } from '@/data/fibreBroadbandCatalog';
 import { PEO_TV_POLICY } from '@/data/peoTvPolicy';
 import { FTTH_VOICE_REFERENCE } from '@/data/ftthVoiceCatalog';
+import { FTTH_OLD_CALL_CHARGES } from '@/data/ftthOldCallCharges';
 import { MEGALINE_CALL_CHARGES } from '@/data/megalineCallCharges';
 
 const lkr = (n:number) => 'Rs. ' + n.toLocaleString('en-LK', {minimumFractionDigits:2,maximumFractionDigits:2});
@@ -18,6 +19,46 @@ function resolve(question:string): KnowledgeMatch {
   const q=question.toLowerCase();
   const has=(...words:string[])=>words.some(w=>q.includes(w));
   const base='/knowledge-hub';
+  // Specific tariff intent must win before generic "fiber", "voice" or fault
+  // keywords. A customer asking for call charges is NOT reporting an LOS fault.
+  const asksCalls=/(?:call(?:ing)?|voice|telephone|phone|landline)[\\s-]*(?:charges?|rates?|tariffs?|costs?|prices?)|(?:charges?|rates?|tariffs?|costs?|prices?)[\\s-]*(?:for\\s+)?(?:call(?:ing)?|voice|telephone|phone|landline)/i.test(q)
+    || (has('on-net','off-net','on net','off net') && has('fiber','fibre','ftth','voice'));
+  const refersToFibre=has('fiber','fibre','ftth','optical','smartline');
+  const refersToMegaline=has('megaline','copper','adsl');
+  if (asksCalls && refersToFibre && !refersToMegaline) {
+    const oldRequested=has('old','before 2017','pre-2017','prior to 2017','previous');
+    if(oldRequested) {
+      const oldOn=FTTH_OLD_CALL_CHARGES.rates[0];
+      const oldOff=FTTH_OLD_CALL_CHARGES.rates[1];
+      return {
+        intent:'CALL_RATE_LOOKUP',category:'FTTH Voice',title:'FTTH Old Call Charges — before 20 January 2017',
+        answer:'FTTH historical Double Play residential on-net was '+lkr(oldOn.doublePlay.residential.active)+' in active hours and '+lkr(oldOn.doublePlay.residential.leisure)+' in leisure hours. Off-net was '+lkr(oldOff.doublePlay.residential.active)+' active and '+lkr(oldOff.doublePlay.residential.leisure)+' leisure. These values are OLD and must not be quoted as current tariffs.',
+        points:['Double Play residential: on-net '+lkr(oldOn.doublePlay.residential.active)+' / '+lkr(oldOn.doublePlay.residential.leisure)+' (active / leisure)',
+          'Double Play residential: off-net '+lkr(oldOff.doublePlay.residential.active)+' / '+lkr(oldOff.doublePlay.residential.leisure)+' (active / leisure)',
+          'Triple Play residential on-net: '+lkr(oldOn.triplePlay.residential.active)+' / '+lkr(oldOn.triplePlay.residential.leisure),
+          'Full historical rate matrix includes Business (first/beyond 3rd minute).'],
+        source:'FTTH Old Call Charges (source screenshot)',sourceUrl:base+'/ftth/old-call-charges',
+        dateNote:'OLD — before 20 January 2017. Current tariffs and billing units unverified.',
+        confidence:'MATCHED_SOURCE'
+      };
+    }
+    const rates=FTTH_VOICE_REFERENCE.callCharges;
+    return {
+      intent:'CALL_RATE_LOOKUP',category:'FTTH Voice',title:'FTTH Fibre — Voice Call Charges',
+      answer:'The FTTH voice reference effective 20 January 2017 lists Double Play residential on-net '+lkr(rates.onNet.doublePlay.residential.active)+' (active hours) and '+lkr(rates.onNet.doublePlay.residential.leisure)+' (leisure hours). Off-net rates are '+lkr(rates.offNet.doublePlay.residential.active)+' active and '+lkr(rates.offNet.doublePlay.residential.leisure)+' leisure. These are historical references; confirm current charges before quoting.',
+      points:[
+        'Double Play residential • on-net: '+lkr(rates.onNet.doublePlay.residential.active)+' active / '+lkr(rates.onNet.doublePlay.residential.leisure)+' leisure',
+        'Double Play residential • off-net: '+lkr(rates.offNet.doublePlay.residential.active)+' active / '+lkr(rates.offNet.doublePlay.residential.leisure)+' leisure',
+        'Triple Play residential • on-net: '+lkr(rates.onNet.triplePlay.residential.active)+' active / '+lkr(rates.onNet.triplePlay.residential.leisure)+' leisure',
+        'Triple Play residential • off-net: '+lkr(rates.offNet.triplePlay.residential.active)+' active / '+lkr(rates.offNet.triplePlay.residential.leisure)+' leisure',
+        'Business rates differ by first three minutes vs beyond third minute. See full table.'
+      ],
+      source:'FTTH Voice Call Charges (20 January 2017 reference)',
+      sourceUrl:base+'/ftth/voice',
+      dateNote:'Historical 20 January 2017 reference only; not independently verified as current. Source does not specify charging unit.',
+      confidence:'MATCHED_SOURCE'
+    };
+  }
   const trio=TRIO_PACKAGES.find(p=>{
     const name=p.name.toLowerCase();
     return q.includes(name) || (p.id==='trio-vibe-plus' && (q.includes('vibe plus') || q.includes('vibe+')));
