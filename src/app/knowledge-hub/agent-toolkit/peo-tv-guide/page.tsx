@@ -2,7 +2,7 @@
 import {useMemo,useState} from "react";
 import Link from "next/link";
 import {PEO_TV_POLICY} from "@/data/peoTvPolicy";
-import {ArrowLeft,Search,Television,BookOpen,ShieldAlert,ExternalLink} from "lucide-react";
+import {ArrowLeft,Search,Tv,BookOpen,ShieldAlert,ExternalLink} from "lucide-react";
 
 const POLICY=PEO_TV_POLICY;
 type Entry={id:string;name:string;number:number;group:string;status:string;note:string};
@@ -11,7 +11,7 @@ const channels:Entry[]=[
  ...POLICY.endedPromotion.channels.map(c=>({id:"historic-"+c.number,name:c.name,number:c.number,group:"Historical promotion",status:"Promotion ended",note:"Historical free promotion ended on 30 September 2021. Do not present as currently free."})),
  {id:"siyatha-145",name:POLICY.siyathaHd.name,number:POLICY.siyathaHd.channel,group:"Other HD",status:"Reference only",note:"Source says included for Smartline; confirm current lineup and account eligibility."},
  ...POLICY.starSports.channels.map(n=>({id:"sports-"+n,name:"Star Sports HD (source channel "+n+")",number:n,group:"Sports HD",status:"Unverified availability",note:"Source gives channel numbers but does not verify current pack/channel name mapping."})),
- ...POLICY.aLaCarte.filter(c=>![...POLICY.starSports.channels].includes(c.channel)).map(c=>({id:"ala-"+c.channel,name:"A-la-carte channel "+c.channel,number:c.channel,group:"A-la-carte",status:"Channel name not supplied",note:"Source supplies channel number and a reference charge only. Name and availability require confirmation."}))
+ ...POLICY.aLaCarte.filter(c=>!POLICY.starSports.channels.some(n=>Number(n)===Number(c.channel))).map(c=>({id:"ala-"+c.channel,name:"A-la-carte channel "+c.channel,number:c.channel,group:"A-la-carte",status:"Channel name not supplied",note:"Source supplies channel number and a reference charge only. Name and availability require confirmation."}))
 ];
 const money=(n:number)=>"Rs. "+n.toLocaleString("en-LK",{minimumFractionDigits:2,maximumFractionDigits:2});
 export default function PeoTvGuide(){
@@ -20,7 +20,7 @@ export default function PeoTvGuide(){
  const results=useMemo(()=>channels.filter(c=>(group==="All"||c.group===group)&&(c.name.toLowerCase().includes(query.toLowerCase())||String(c.number).includes(query.trim()))),[query,group]);
  return <main className="min-h-screen bg-[#080d20] text-white px-5 py-9"><div className="mx-auto max-w-6xl">
   <Link href="/knowledge-hub/agent-toolkit" className="inline-flex items-center gap-2 text-sm text-violet-300"><ArrowLeft size={17}/> Agent Toolkit</Link>
-  <header className="mt-6 flex flex-wrap items-center justify-between gap-4"><div><p className="text-xs font-bold uppercase tracking-[.24em] text-cyan-300">Smart PEARL · Source-linked Reference</p><h1 className="mt-2 text-4xl font-extrabold">PEO TV Guide</h1><p className="mt-2 max-w-3xl text-sm text-slate-400">Search the specific source-listed channel references and explore connection policies, add-ons and service features.</p></div><Television className="text-violet-400" size={48}/></header>
+  <header className="mt-6 flex flex-wrap items-center justify-between gap-4"><div><p className="text-xs font-bold uppercase tracking-[.24em] text-cyan-300">Smart PEARL · Source-linked Reference</p><h1 className="mt-2 text-4xl font-extrabold">PEO TV Guide</h1><p className="mt-2 max-w-3xl text-sm text-slate-400">Search the specific source-listed channel references and explore connection policies, add-ons and service features.</p></div><Tv className="text-violet-400" size={48}/></header>
   <div className="mt-5 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm text-amber-100"><strong>Partial reference, not a complete channel lineup.</strong> The KH source does not include a verified full channel-by-package list. These are only the {channels.length} source-referenced entries; their current names, channel numbers, fees and availability require authorized checking. No fabricated 167-channel catalogue.</div>
   <nav className="mt-6 flex flex-wrap gap-2">{([["channels","Channel Lookup"],["fees","Charges & Policies"],["features","Service Features"]] as const).map(([id,title])=><button onClick={()=>setPanel(id)} key={id} className={"rounded-xl border px-4 py-3 text-sm font-bold "+(panel===id?"border-violet-400 bg-violet-600/30":"border-slate-700 bg-[#111b32]")}>{title}</button>)}</nav>
   {panel==="channels"&&<section className="mt-6 rounded-2xl border border-slate-700 bg-[#121c33] p-5">
