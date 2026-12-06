@@ -119,6 +119,14 @@ export default function AgentToolkitPage(){
      ["packages","Package Compare",SlidersHorizontal],["favorites","Favorites",Heart]
     ] as const).map(([key,title,Icon])=><button key={key} onClick={()=>setTab(key)} className={"flex items-center gap-2 rounded-xl border px-4 py-3 text-sm font-bold "+(tab===key?"border-violet-400 bg-violet-500/20 text-white":"border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-500")}><Icon size={17}/>{title}</button>)}
    </nav>
+   <div className="mt-6 grid gap-3 sm:grid-cols-2">
+    <Link href="/knowledge-hub/agent-toolkit/bill-calculator" className="flex items-center justify-between rounded-2xl border border-violet-400/50 bg-gradient-to-r from-[#252052] to-[#182e53] p-5 text-white hover:border-violet-200">
+     <span><strong className="block text-lg">🧮 Smart Bill Calculator</strong><span className="mt-1 block text-xs text-slate-300">Fibre · Trio · FTTH Voice · sourced tax estimates</span></span><span className="text-violet-200">OPEN ↗</span>
+    </Link>
+    <Link href="/knowledge-hub/agent-toolkit/peo-tv-guide" className="flex items-center justify-between rounded-2xl border border-cyan-500/40 bg-gradient-to-r from-[#102b42] to-[#1b234b] p-5 text-white hover:border-cyan-300">
+     <span><strong className="block text-lg">📺 PEO TV Guide</strong><span className="mt-1 block text-xs text-slate-300">Source-listed channels · HD pack · connection reference</span></span><span className="text-cyan-200">OPEN ↗</span>
+    </Link>
+   </div>
    {tab==="search"&&<section className="mt-7 grid gap-5 lg:grid-cols-[1fr_320px]">
     <div className="rounded-2xl border border-slate-700 bg-[#111b32] p-5">
      <h2 className="text-xl font-bold">Find a Verified Source</h2><p className="mt-1 text-sm text-slate-400">Try: wifi not woking · los red light · browsing slow · trio shine · fibre packages</p>
