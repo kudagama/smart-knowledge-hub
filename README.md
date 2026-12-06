@@ -88,3 +88,13 @@ An additional SharePoint page transcription identifies explicit new-sales withdr
 The **NEW 2026** Unlimited Home / Home Plus / Twin / Pro / Edge / Turbo lineup now includes published bandwidth, VPN support status and Rs.15,000 one-time change fee for Edge and Turbo. These details come from the user-supplied SharePoint page transcription; Fibre Starter is separately documented via the 2026 connection form.
 
 **Do not conflate plan generations:** the discontinued 2025 Unlimited Turbo is not the January 2026 Unlimited Turbo offering. OLD means new sales discontinued, not existing customer disconnection. Historical rental figures are omitted where two competing columns prevent unambiguous identification. The API at `/api/knowledge-hub/fibre?status=old` exposes legacy records and their source dates.
+
+
+## Smart PEARL Agent Toolkit — prototype modules (December 2026)
+
+- `/knowledge-hub/agent-toolkit`: deterministic typo-aware knowledge search, guided steps from existing SOPs, copyable **draft-only** trouble ticket text, side-by-side Fibre/Trio reference comparison, and browser-local favorites.
+- `/knowledge-hub/agent-toolkit/bill-calculator`: **reference** Fibre, Trio and FTTH Voice base rents and existing catalogue tax figures. Trio source-recorded tax components are visible. Historical/composite figures are not validated customer invoices; Voice tax inclusive total is deliberately unavailable, and no pro-rating, multi-service additions or real billing data is processed. The calculator does not double-count bundled Trio allocations.
+- `/knowledge-hub/agent-toolkit/peo-tv-guide`: **partial** source-listed PEO TV channel references, optional HD pack, upgrade/new-connection references and service descriptions. This is **not** a complete, verified channel-by-package lineup. Names/availability/fees not supported by KH data are not invented.
+- Smart PEARL Voice Studio recognizes phrases such as "calculate Trio Shine monthly bill" and "show PEO TV channels", responds with a friendly prompt and displays a safe link to open the corresponding tool; it does not automatically process customer data or open an authenticated officer session.
+
+**Operational constraints:** Public Vercel pages are fictional/non-confidential demos only, not SLT-approved production systems. All tariff, channel availability, taxes, TT workgroup routing, source dates and policy status require authorized business-owner verification before real use. Browser speech services may send data to vendors. There is no 3CX call capture, real billing connection, live customer data or automatically created TT.
