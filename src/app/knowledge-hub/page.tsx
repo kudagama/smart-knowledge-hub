@@ -569,6 +569,11 @@ export default function KnowledgeHubPage() {
 
         {/* Right Main Content Stream */}
         <main className="flex-1 overflow-y-auto p-4 md:p-6 space-y-6">
+          <Link href="/knowledge-hub/agent-toolkit" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-violet-400/40 bg-gradient-to-r from-[#1c244c] to-[#15345a] p-4 text-white shadow-xl transition hover:border-cyan-300 hover:shadow-cyan-900/20">
+            <span className="flex items-center gap-3"><Sparkles className="h-6 w-6 text-teal-300"/><span><strong className="block text-base">New: Smart PEARL Agent Toolkit</strong><span className="text-xs text-slate-300">Typo search · Guided SOP · Copy TT draft · Package comparison · Favorites</span></span></span>
+            <span className="rounded-lg bg-violet-600 px-4 py-2 text-xs font-bold">OPEN TOOLKIT ↗</span>
+          </Link>
+
 
           {/* ======================================================== */}
           {/* A. OPERATIONAL BROADCAST & COMMON ISSUES BANNER          */}
