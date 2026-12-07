@@ -104,7 +104,7 @@ export default function AssistWorkspace(){
         {!!h.details.length&&<details className="mt-3 text-sm text-slate-300"><summary className="cursor-pointer font-medium text-violet-200">Reference details ({h.details.length})</summary><ul className="mt-2 list-inside list-disc space-y-2">{h.details.map((x,j)=><li key={j} className="break-words">{x}</li>)}</ul></details>}
         {h.packageDetails&&<div className="mt-4 space-y-3 rounded-xl border border-cyan-500/30 bg-[#0b1730] p-3">
          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-          <div className="rounded-lg bg-slate-900/70 p-3"><p className="text-[11px] text-slate-400">Excel monthly rental</p><strong className="mt-1 block text-lg text-cyan-200">{h.packageDetails.rentalLkr===null?"N/A":"Rs. "+h.packageDetails.rentalLkr.toLocaleString("en-LK")}</strong></div>
+          <div className="rounded-lg bg-slate-900/70 p-3"><p className="text-[11px] text-slate-400">KH monthly rental</p><strong className="mt-1 block text-lg text-cyan-200">{h.packageDetails.rentalLkr===null?"N/A":"Rs. "+h.packageDetails.rentalLkr.toLocaleString("en-LK")}</strong></div>
           <div className="rounded-lg bg-slate-900/70 p-3"><p className="text-[11px] text-slate-400">Included channel rows</p><strong className="mt-1 block text-lg text-teal-200">{h.packageDetails.includedCount}</strong></div>
           <div className="rounded-lg bg-slate-900/70 p-3"><p className="text-[11px] text-slate-400">Extra-charge rows</p><strong className="mt-1 block text-lg text-amber-200">{h.packageDetails.extraChargeCount}</strong></div>
          </div>
@@ -115,7 +115,7 @@ export default function AssistWorkspace(){
          <details className="text-sm text-slate-200"><summary className="cursor-pointer font-semibold text-amber-200">View extra-charge channel examples ({Math.min(h.packageDetails.extraChargeCount,15)} shown)</summary>
           <ul className="mt-2 space-y-2">{h.packageDetails.extraChargeChannels.map(c=><li key={c.number+"-"+c.name} className="rounded-lg border border-slate-700 p-2 text-xs">CH {c.number} · {c.name} — {c.packageCell||c.referencePrice}</li>)}</ul>
          </details>
-         <p className="text-xs text-amber-200">Reference snapshot only; taxes, prices and channel availability require current confirmation.</p>
+         <p className="text-xs text-amber-200">Knowledge Hub reference data; confirm current prices, taxes and channel availability.</p>
         </div>}
         <p className="mt-3 break-words text-xs text-amber-200">Status: {h.sourceStatus}</p>
         <div className="mt-3 flex flex-wrap gap-3 text-xs font-bold"><Link href={h.url} className="inline-flex items-center gap-1 text-cyan-300 underline"><BookOpen size={14}/> Open cited KH source</Link>
