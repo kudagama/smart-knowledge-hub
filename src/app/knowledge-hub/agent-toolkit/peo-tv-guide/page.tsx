@@ -1,5 +1,5 @@
 "use client";
-import {useMemo,useState} from "react";
+import {useEffect,useMemo,useState} from "react";
 import Link from "next/link";
 import {PEO_TV_POLICY} from "@/data/peoTvPolicy";
 import {PEO_EXCEL_SNAPSHOT} from "@/data/peoExcelSnapshot";
@@ -18,6 +18,7 @@ const money=(n:number)=>"Rs. "+n.toLocaleString("en-LK",{minimumFractionDigits:2
 export default function PeoTvGuide(){
  const [query,setQuery]=useState("");const [group,setGroup]=useState("All");const [panel,setPanel]=useState<"catalog"|"channels"|"fees"|"features">("catalog");
  const [packageIndex,setPackageIndex]=useState(5);
+ useEffect(()=>{const id=new URLSearchParams(window.location.search).get("package");if(!id)return;const i=PEO_EXCEL_SNAPSHOT.packages.findIndex(p=>p.id===id);if(i>=0){setPackageIndex(i);setPanel("catalog");}},[]);
  const [filter,setFilter]=useState("all");
  const [compareIndex,setCompareIndex]=useState<number|null>(null);
  const catalog=useMemo(()=>PEO_EXCEL_SNAPSHOT.channels.filter(c=>{
