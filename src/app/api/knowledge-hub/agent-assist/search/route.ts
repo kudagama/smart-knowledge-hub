@@ -50,7 +50,7 @@ const index:RecordItem[]=[
    "Included rows in uploaded matrix: "+peoDetails(p.id).includedCount,
    "Extra-fee rows in uploaded matrix: "+peoDetails(p.id).extraChargeCount],
   packageDetails:peoDetails(p.id),
-  url:"/knowledge-hub/agent-toolkit/peo-tv-guide",sourceStatus:"Unverified Excel snapshot, not a live tariff",
+  url:"/knowledge-hub/agent-toolkit/peo-tv-guide?package="+p.id,sourceStatus:"Unverified Excel snapshot, not a live tariff",
   keywords:[p.name,"peo tv channel package charges monthly rental prices"].join(" ")
  })),
  ...PEO_EXCEL_SNAPSHOT.channels.map(c=>({
