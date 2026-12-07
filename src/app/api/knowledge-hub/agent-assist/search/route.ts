@@ -13,7 +13,7 @@ function peoDetails(id:string):PeoPackageDetail{
  const p=peoPackages[idx];
  const entries=PEO_EXCEL_SNAPSHOT.channels.map(c=>({...c,cell:c.availability[idx]||""}));
  const included=entries.filter(c=>c.cell.includes("✔"));
- const extra=entries.filter(c=>!/✔/.test(c.cell)&&/Rs\\.?|Bouquet/i.test(c.cell));
+ const extra=entries.filter(c=>!/✔/.test(c.cell)&&/Rs\.?|Bouquet/i.test(c.cell));
  return {rentalLkr:p.rentalLkr,sd:p.sd,hd:p.hd,includedCount:included.length,extraChargeCount:extra.length,
   unconfirmedCount:entries.length-included.length-extra.length,
   includedChannels:included.slice(0,15).map(c=>({number:c.number,name:c.name})),
