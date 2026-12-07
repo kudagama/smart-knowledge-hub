@@ -113,6 +113,10 @@ export default function AgentToolkitPage(){
     </div>
     <span className="max-w-full rounded-xl border border-amber-500/40 bg-amber-950/30 px-3 py-2 text-[11px] leading-5 text-amber-200 sm:rounded-full sm:px-4">REFERENCE DEMO · NOT FOR LIVE CUSTOMER DATA</span>
    </header>
+   <Link href="/knowledge-hub/agent-toolkit/workspace" className="mt-6 flex min-w-0 flex-wrap items-center justify-between gap-3 rounded-2xl border border-teal-400/40 bg-gradient-to-r from-[#123442] via-[#172953] to-[#241f4e] p-4 text-white shadow-sm transition hover:border-teal-300 sm:p-6">
+    <span className="min-w-0"><span className="block text-xs font-black uppercase tracking-widest text-teal-200">NEW · Smart PEARL Agent Assist</span><strong className="mt-2 block break-words text-lg sm:text-2xl">Agent Assist Workspace</strong><span className="mt-2 block text-xs leading-5 text-slate-200 sm:text-sm">Source-backed knowledge search · Cited answers · TT drafts · Knowledge gaps · Session analytics</span></span>
+    <span className="rounded-xl bg-teal-500/20 px-4 py-3 text-sm font-bold text-teal-100">OPEN WORKSPACE ↗</span>
+   </Link>
    <nav className="mt-5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap" aria-label="Tool navigation">
     {([
      ["search","Smart Search",Search],["guide","Guided Resolution",Workflow],
