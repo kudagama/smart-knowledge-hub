@@ -88,7 +88,7 @@ export default function AgentToolkitPage(){
     const included=PEO_EXCEL_SNAPSHOT.channels.filter(c=>(c.availability[i]||"").includes("✔")).length;
     const extra=PEO_EXCEL_SNAPSHOT.channels.filter(c=>/Rs\.?|Bouquet/i.test(c.availability[i]||"")&&!(c.availability[i]||"").includes("✔")).length;
     return {id:"peo-package-"+p.id,title:p.name,kind:"PEO TV Package",
-      desc:"Excel rental: "+(p.rentalLkr==null?"Not stated":"Rs. "+p.rentalLkr.toLocaleString("en-LK"))+"/month · SD "+p.sd+" · HD "+p.hd+" · Included channel rows "+included+" · Extra-charge rows "+extra,
+      desc:"KH rental reference: "+(p.rentalLkr==null?"Not stated":"Rs. "+p.rentalLkr.toLocaleString("en-LK"))+"/month · SD "+p.sd+" · HD "+p.hd+" · Included channel rows "+included+" · Extra-charge rows "+extra,
       content:[p.name,"PEO TV package details channels price rental included extra charges","SD "+p.sd,"HD "+p.hd].join(" "),
       url:"/knowledge-hub/agent-toolkit/peo-tv-guide?package="+p.id};
    })
