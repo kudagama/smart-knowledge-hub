@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { PEO_EXCEL_SNAPSHOT } from "@/data/peoExcelSnapshot";
 
-export const dynamic = "force-static";
+export const dynamic = "force-dynamic";
 function norm(x:string){return x.toLowerCase().replace(/[^a-z0-9]+/g," ").trim()}
 function state(cell:string){if(cell.includes("✔"))return "included";if(/Rs\.?|Bouquet/i.test(cell))return "extra_charge";return "not_confirmed"}
 export function GET(request:Request){
