@@ -73,7 +73,9 @@ export function GET(request:Request){
   if(peoIntent&&channelIntent)return r.category==="PEO TV Channel"||r.category==="PEO TV Package";
   return true;
  });
- const matches=ts.length?restricted.map(r=>({r,score:rank(r,ts)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,limit):[];
+ const exactName=restricted.filter(r=>terms(r.title).join(" ")===ts.join(" ")&&ts.length>0);
+ const candidates=exactName.length?exactName:restricted;
+ const matches=ts.length?candidates.map(r=>({r,score:rank(r,ts)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,limit):[];
  return NextResponse.json({query:q,mode:"SOURCE_MATCHING_NOT_GENERATIVE_AI",sourceCount:index.length,
   status:matches.length?"matched":"no_match",results:matches.map(({r})=>({id:r.id,title:r.title,category:r.category,
   description:r.description,details:r.details.slice(0,5),url:r.url,sourceStatus:r.sourceStatus})),
