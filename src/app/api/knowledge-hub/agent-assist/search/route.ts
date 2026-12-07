@@ -56,7 +56,17 @@ export function GET(request:Request){
  const q=(u.searchParams.get("q")||"").slice(0,180).trim();
  const ts=terms(q).slice(0,15);
  const limit=Math.min(12,Math.max(1,Number(u.searchParams.get("limit"))||6));
- const matches=ts.length?index.map(r=>({r,score:rank(r,ts)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,limit):[];
+ const productIntent=/\b(?:packages?|plans?|monthly|rental|price|pricing|charges?|tariff)\b/i.test(q);
+ const peoIntent=/\b(?:peo\s*tv|peotv|peo\s+(?:family|silver|gold|bronze|titanium|platinum|unnatham|uthayam|entertainment))\b/i.test(q);
+ const faultIntent=/\b(?:los|pon|red light|wifi not working|slow browsing|fault|troubleshoot)\b/i.test(q);
+ const channelIntent=/\b(?:channel|channels|ch\s*\d+)\b/i.test(q)||/\b\d{2,3}\b/.test(q);
+ const restricted=index.filter(r=>{
+  if(faultIntent)return r.category==="Guided SOP";
+  if(peoIntent&&productIntent&&!channelIntent)return r.category==="PEO TV Package";
+  if(peoIntent&&channelIntent)return r.category==="PEO TV Channel"||r.category==="PEO TV Package";
+  return true;
+ });
+ const matches=ts.length?restricted.map(r=>({r,score:rank(r,ts)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,limit):[];
  return NextResponse.json({query:q,mode:"SOURCE_MATCHING_NOT_GENERATIVE_AI",sourceCount:index.length,
   status:matches.length?"matched":"no_match",results:matches.map(({r})=>({id:r.id,title:r.title,category:r.category,
   description:r.description,details:r.details.slice(0,5),url:r.url,sourceStatus:r.sourceStatus})),
