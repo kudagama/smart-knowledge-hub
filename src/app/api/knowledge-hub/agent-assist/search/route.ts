@@ -44,20 +44,20 @@ const index:RecordItem[]=[
  })),
  ...PEO_EXCEL_SNAPSHOT.packages.map(p=>({
   id:"peo-package-"+p.id,title:p.name,category:"PEO TV Package",
-  description:"Excel monthly rental reference: "+(p.rentalLkr==null?"Not stated":"Rs. "+p.rentalLkr.toLocaleString("en-LK"))+". Tax inclusion unknown.",
-  details:["Monthly rental: "+(p.rentalLkr==null?"Not specified":"Rs. "+p.rentalLkr.toLocaleString("en-LK"))+" (Excel reference, tax not confirmed)",
+  description:"Knowledge Hub monthly rental reference: "+(p.rentalLkr==null?"Not stated":"Rs. "+p.rentalLkr.toLocaleString("en-LK"))+". Tax inclusion unknown.",
+  details:["Monthly rental: "+(p.rentalLkr==null?"Not specified":"Rs. "+p.rentalLkr.toLocaleString("en-LK"))+" (KH reference, tax not confirmed)",
    "Matrix header SD channels: "+(p.sd||"N/A"),"Matrix header HD channels: "+(p.hd||"N/A"),
-   "Included rows in uploaded matrix: "+peoDetails(p.id).includedCount,
-   "Extra-fee rows in uploaded matrix: "+peoDetails(p.id).extraChargeCount],
+   "Included channel entries in KH: "+peoDetails(p.id).includedCount,
+   "Extra-fee channel entries in KH: "+peoDetails(p.id).extraChargeCount],
   packageDetails:peoDetails(p.id),
-  url:"/knowledge-hub/agent-toolkit/peo-tv-guide?package="+p.id,sourceStatus:"Unverified Excel snapshot, not a live tariff",
+  url:"/knowledge-hub/agent-toolkit/peo-tv-guide?package="+p.id,sourceStatus:"KH reference; current tariff not independently verified",
   keywords:[p.name,"peo tv channel package charges monthly rental prices"].join(" ")
  })),
  ...PEO_EXCEL_SNAPSHOT.channels.map(c=>({
   id:"peo-channel-"+c.number+"-"+c.name,title:c.name+" (CH "+c.number+")",category:"PEO TV Channel",
-  description:"Excel reference channel "+c.number+"; a-la-carte price: "+(c.referencePrice||"Not supplied"),
+  description:"KH reference channel "+c.number+"; a-la-carte price: "+(c.referencePrice||"Not supplied"),
   details:[c.bouquet?"Bouquet: "+c.bouquet:"",c.tstv?"TSTV source entry: "+c.tstv:""].filter(Boolean),
-  url:"/knowledge-hub/agent-toolkit/peo-tv-guide",sourceStatus:"Unverified Excel channel snapshot",
+  url:"/knowledge-hub/agent-toolkit/peo-tv-guide",sourceStatus:"KH channel reference; current availability not independently verified",
   keywords:[c.name,String(c.number),"peo tv channel channel number a la carte hd sd"].join(" ")
  }))
 ];
