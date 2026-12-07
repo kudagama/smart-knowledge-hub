@@ -4,13 +4,14 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, BookOpen, Bot, ClipboardCheck, Copy, Download, MessageSquare, Search, ShieldAlert, Sparkles, ThumbsDown, Workflow } from "lucide-react";
 
-type Hit={id:string;title:string;category:string;description:string;details:string[];url:string;sourceStatus:string};
+type PackageDetails={rentalLkr:number|null;sd:string;hd:string;includedCount:number;extraChargeCount:number;unconfirmedCount:number;includedChannels:{number:number;name:string}[];extraChargeChannels:{number:number;name:string;referencePrice:string;packageCell:string}[]};
+type Hit={id:string;title:string;category:string;description:string;details:string[];url:string;sourceStatus:string;packageDetails?:PackageDetails};
 type Reply={question:string;results:Hit[];status:string;message:string};
 type Gap={id:string;topic:string;problem:string;source:string;createdAt:string;status:"DRAFT_UNSUBMITTED"};
 type Metric={asked:number;matched:number;unmatched:number;totalMs:number};
 const gapKey="pearl-agent-assist-gaps-v1";
 const statKey="pearl-agent-assist-session-metrics-v1";
-const examples=["Fibre LOS red light","Trio Shine monthly price","PEO Family rental","Channel 313","WiFi not working"];
+const examples=["PEO Gold package details","PEO Silver Plus channels","PEO Family price","Trio Shine monthly price","Fibre LOS red light"];
 const empty:Metric={asked:0,matched:0,unmatched:0,totalMs:0};
 function textOnly(x:string){return x.slice(0,450).replace(/[<>]/g,"");}
 export default function AssistWorkspace(){
@@ -101,6 +102,21 @@ export default function AssistWorkspace(){
         <h3 className="mt-1 break-words font-bold">{h.title}</h3>
         <p className="mt-2 whitespace-pre-wrap break-words text-sm text-slate-200">{h.description}</p>
         {!!h.details.length&&<details className="mt-3 text-sm text-slate-300"><summary className="cursor-pointer font-medium text-violet-200">Reference details ({h.details.length})</summary><ul className="mt-2 list-inside list-disc space-y-2">{h.details.map((x,j)=><li key={j} className="break-words">{x}</li>)}</ul></details>}
+        {h.packageDetails&&<div className="mt-4 space-y-3 rounded-xl border border-cyan-500/30 bg-[#0b1730] p-3">
+         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+          <div className="rounded-lg bg-slate-900/70 p-3"><p className="text-[11px] text-slate-400">Excel monthly rental</p><strong className="mt-1 block text-lg text-cyan-200">{h.packageDetails.rentalLkr===null?"N/A":"Rs. "+h.packageDetails.rentalLkr.toLocaleString("en-LK")}</strong></div>
+          <div className="rounded-lg bg-slate-900/70 p-3"><p className="text-[11px] text-slate-400">Included channel rows</p><strong className="mt-1 block text-lg text-teal-200">{h.packageDetails.includedCount}</strong></div>
+          <div className="rounded-lg bg-slate-900/70 p-3"><p className="text-[11px] text-slate-400">Extra-charge rows</p><strong className="mt-1 block text-lg text-amber-200">{h.packageDetails.extraChargeCount}</strong></div>
+         </div>
+         <p className="text-xs text-slate-400">Source header: SD {h.packageDetails.sd}, HD {h.packageDetails.hd} · Other/unconfirmed cells: {h.packageDetails.unconfirmedCount}</p>
+         <details className="text-sm text-slate-200"><summary className="cursor-pointer font-semibold text-teal-200">View included channel examples ({Math.min(h.packageDetails.includedCount,15)} shown)</summary>
+          <ul className="mt-2 grid gap-2 sm:grid-cols-2">{h.packageDetails.includedChannels.map(c=><li key={c.number+"-"+c.name} className="rounded-lg border border-slate-700 p-2 text-xs">CH {c.number} · {c.name}</li>)}</ul>
+         </details>
+         <details className="text-sm text-slate-200"><summary className="cursor-pointer font-semibold text-amber-200">View extra-charge channel examples ({Math.min(h.packageDetails.extraChargeCount,15)} shown)</summary>
+          <ul className="mt-2 space-y-2">{h.packageDetails.extraChargeChannels.map(c=><li key={c.number+"-"+c.name} className="rounded-lg border border-slate-700 p-2 text-xs">CH {c.number} · {c.name} — {c.packageCell||c.referencePrice}</li>)}</ul>
+         </details>
+         <p className="text-xs text-amber-200">Reference snapshot only; taxes, prices and channel availability require current confirmation.</p>
+        </div>}
         <p className="mt-3 break-words text-xs text-amber-200">Status: {h.sourceStatus}</p>
         <div className="mt-3 flex flex-wrap gap-3 text-xs font-bold"><Link href={h.url} className="inline-flex items-center gap-1 text-cyan-300 underline"><BookOpen size={14}/> Open cited KH source</Link>
          {h.category==="Guided SOP"&&<button type="button" className="inline-flex items-center gap-1 text-teal-300 underline" onClick={()=>void copyDraft(h)}><Copy size={14}/> Copy reference TT draft</button>}
