@@ -5,6 +5,7 @@ import Link from "next/link";
 import { KNOWLEDGE_HUB_SOPS } from "@/lib/knowledgeHubSops";
 import { FIBRE_NEW_PACKAGES } from "@/data/fibreBroadbandCatalog";
 import { TRIO_PACKAGES } from "@/data/trioPackages";
+import { PEO_EXCEL_SNAPSHOT } from "@/data/peoExcelSnapshot";
 import { ArrowLeft, BookOpen, Check, ChevronLeft, ChevronRight, Clipboard, Heart, Mic, Search, ShieldCheck, SlidersHorizontal, Workflow, X } from "lucide-react";
 
 type Tab = "search" | "guide" | "packages" | "favorites";
@@ -82,7 +83,15 @@ export default function AgentToolkitPage(){
   if(!query.trim())return [];
   const items=[
    ...SOP_LIST.map(s=>({id:"sop-"+s.id,title:s.title,kind:"SOP",desc:s.summary,content:[s.title,s.summary,s.key_decision,...s.steps.map(x=>x.title+" "+x.action)].join(" "),url:s.url})),
-   ...plans.map(p=>({id:p.id,title:p.name,kind:p.family+" Package",desc:p.description,content:[p.name,p.family,p.description,...p.details].join(" "),url:p.href}))
+   ...plans.map(p=>({id:p.id,title:p.name,kind:p.family+" Package",desc:p.description,content:[p.name,p.family,p.description,...p.details].join(" "),url:p.href})),
+   ...PEO_EXCEL_SNAPSHOT.packages.map((p,i)=>{
+    const included=PEO_EXCEL_SNAPSHOT.channels.filter(c=>(c.availability[i]||"").includes("✔")).length;
+    const extra=PEO_EXCEL_SNAPSHOT.channels.filter(c=>/Rs\\.?|Bouquet/i.test(c.availability[i]||"")&&!(c.availability[i]||"").includes("✔")).length;
+    return {id:"peo-package-"+p.id,title:p.name,kind:"PEO TV Package",
+      desc:"Excel rental: "+(p.rentalLkr==null?"Not stated":"Rs. "+p.rentalLkr.toLocaleString("en-LK"))+"/month · SD "+p.sd+" · HD "+p.hd+" · Included channel rows "+included+" · Extra-charge rows "+extra,
+      content:[p.name,"PEO TV package details channels price rental included extra charges","SD "+p.sd,"HD "+p.hd].join(" "),
+      url:"/knowledge-hub/agent-toolkit/peo-tv-guide"};
+   })
   ];
   const q=corrected(query);
   return items.map(it=>{
@@ -154,7 +163,7 @@ export default function AgentToolkitPage(){
        <h3 className="mt-1 font-bold">{it.title}</h3><p className="mt-2 text-sm text-slate-400">{it.desc}</p>
        <div className="mt-3 flex flex-wrap gap-3 text-sm"><Link href={it.url} className="text-cyan-300 underline">Open Knowledge Source</Link>
         {it.kind==="SOP"&&<button className="font-medium text-violet-300 underline" onClick={()=>openSop(it.id.slice(4))}>Guided steps</button>}
-        {it.kind.includes("Package")&&<button className="font-medium text-violet-300 underline" onClick={()=>{setSelectedA(it.id);setTab("packages")}}>Compare packages</button>}
+        {it.kind.includes("Package")&&it.kind!=="PEO TV Package"&&<button className="font-medium text-violet-300 underline" onClick={()=>{setSelectedA(it.id);setTab("packages")}}>Compare packages</button>}
        </div>
       </article>)}
       {!searchResults.length&&<p className="rounded-xl border border-amber-500/30 p-4 text-amber-200">No verified match found in this demo. Try different search terms or report a knowledge gap. Do not improvise a tariff or routing answer.</p>}
