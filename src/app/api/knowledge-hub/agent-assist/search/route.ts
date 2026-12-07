@@ -1,0 +1,65 @@
+import { NextResponse } from "next/server";
+import { KNOWLEDGE_HUB_SOPS } from "@/lib/knowledgeHubSops";
+import { FIBRE_NEW_PACKAGES } from "@/data/fibreBroadbandCatalog";
+import { TRIO_PACKAGES } from "@/data/trioPackages";
+import { PEO_EXCEL_SNAPSHOT } from "@/data/peoExcelSnapshot";
+
+export const dynamic="force-dynamic";
+type RecordItem={id:string;title:string;category:string;description:string;details:string[];url:string;sourceStatus:string;keywords:string};
+const index:RecordItem[]=[
+ ...Object.values(KNOWLEDGE_HUB_SOPS).map(s=>({
+  id:"sop-"+s.id,title:s.title,category:"Guided SOP",description:s.summary,
+  details:[s.key_decision,...s.steps.map(x=>"Step "+x.step+" — "+x.title+": "+x.action)],
+  url:s.url,sourceStatus:"SOP reference — verify current routing",
+  keywords:[s.title,s.summary,s.rule_code,s.key_decision,...s.steps.map(x=>x.title+" "+x.action)].join(" ")
+ })),
+ ...FIBRE_NEW_PACKAGES.map(p=>({
+  id:"fibre-"+p.id,title:p.name,category:"Fibre Broadband",
+  description:"Base rental: "+(p.baseRentalLkr==null?"Not stated":"Rs. "+p.baseRentalLkr.toLocaleString("en-LK"))+" / month (pre-tax source reference).",
+  details:[p.dataOffering||"",p.downloadMbps!=null?"Download "+p.downloadMbps+" Mbps":"",p.uploadMbps!=null?"Upload "+p.uploadMbps+" Mbps":""].filter(Boolean),
+  url:"/knowledge-hub/ftth/broadband",sourceStatus:"2026 catalogue reference; current selling status/taxes unverified",
+  keywords:[p.name,p.type,p.dataOffering||"","fibre broadband fiber internet package price rent speed"].join(" ")
+ })),
+ ...TRIO_PACKAGES.map(p=>({
+  id:"trio-"+p.id,title:p.name,category:"Trio",
+  description:"Source-recorded monthly base rental: Rs. "+p.pricing.basePriceWithoutTaxLkr.toLocaleString("en-LK")+(p.isDiscontinued?" (discontinued)":""),
+  details:["Source-recorded tax-inclusive amount: Rs. "+p.pricing.priceWithTaxLkr.toLocaleString("en-LK"),
+  "Anytime data: "+p.broadband.anytimeQuotaGb+" GB",
+  "PEO TV channels in Trio reference: "+p.peoTv.channelCount],
+  url:"/knowledge-hub/trio",sourceStatus:"Trio source reference; confirm tariff and availability",
+  keywords:[p.name,p.tagline,"trio bundled packages monthly rental price shine vibe"].join(" ")
+ })),
+ ...PEO_EXCEL_SNAPSHOT.packages.map(p=>({
+  id:"peo-package-"+p.id,title:p.name,category:"PEO TV Package",
+  description:"Excel monthly rental reference: "+(p.rentalLkr==null?"Not stated":"Rs. "+p.rentalLkr.toLocaleString("en-LK"))+". Tax inclusion unknown.",
+  details:["Matrix SD channels: "+(p.sd||"N/A"),"Matrix HD channels: "+(p.hd||"N/A")],
+  url:"/knowledge-hub/agent-toolkit/peo-tv-guide",sourceStatus:"Unverified Excel snapshot, not a live tariff",
+  keywords:[p.name,"peo tv channel package charges monthly rental prices"].join(" ")
+ })),
+ ...PEO_EXCEL_SNAPSHOT.channels.map(c=>({
+  id:"peo-channel-"+c.number+"-"+c.name,title:c.name+" (CH "+c.number+")",category:"PEO TV Channel",
+  description:"Excel reference channel "+c.number+"; a-la-carte price: "+(c.referencePrice||"Not supplied"),
+  details:[c.bouquet?"Bouquet: "+c.bouquet:"",c.tstv?"TSTV source entry: "+c.tstv:""].filter(Boolean),
+  url:"/knowledge-hub/agent-toolkit/peo-tv-guide",sourceStatus:"Unverified Excel channel snapshot",
+  keywords:[c.name,String(c.number),"peo tv channel channel number a la carte hd sd"].join(" ")
+ }))
+];
+const aliases:Record<string,string>={"fiber":"fibre","fibers":"fibre","peotv":"peo tv","los":"los","pricing":"price","packages":"package","channels":"channel","rentals":"rental","wi-fi":"wifi"};
+function terms(str:string){return str.toLowerCase().normalize("NFKC").replace(/[^\p{L}\p{N}]+/gu," ").split(/\s+/).map(t=>aliases[t]||t).flatMap(t=>t.split(" ")).filter(t=>t.length>1&&!["what","where","when","which","does","the","and","for","with","are","can","you","tell","show","about","give","please","me","all","have","how","much","is","of","in"].includes(t));}
+function rank(rec:RecordItem,ts:string[]){
+ const title=rec.title.toLowerCase(),main=rec.keywords.toLowerCase(),body=(rec.description+" "+rec.details.join(" ")).toLowerCase(),category=rec.category.toLowerCase();
+ const hit=ts.map(t=>title.includes(t)?7:category.includes(t)?4:main.includes(t)?2:body.includes(t)?1:0);
+ return hit.some(x=>x>0)?hit.reduce((a,b)=>a+b,0)+ (hit.every(x=>x>0)?3:0):0;
+}
+export function GET(request:Request){
+ const u=new URL(request.url);
+ const q=(u.searchParams.get("q")||"").slice(0,180).trim();
+ const ts=terms(q).slice(0,15);
+ const limit=Math.min(12,Math.max(1,Number(u.searchParams.get("limit"))||6));
+ const matches=ts.length?index.map(r=>({r,score:rank(r,ts)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,limit):[];
+ return NextResponse.json({query:q,mode:"SOURCE_MATCHING_NOT_GENERATIVE_AI",sourceCount:index.length,
+  status:matches.length?"matched":"no_match",results:matches.map(({r})=>({id:r.id,title:r.title,category:r.category,
+  description:r.description,details:r.details.slice(0,5),url:r.url,sourceStatus:r.sourceStatus})),
+  message:matches.length?"Relevant reference entries found; verify source status before customer advice.":"No source-backed answer found. Report a knowledge gap rather than guessing."},
+  {headers:{"Cache-Control":"no-store"}});
+}
