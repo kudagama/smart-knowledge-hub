@@ -7,6 +7,7 @@ import { ArrowLeft, BookOpen, Bot, ClipboardCheck, Copy, Download, MessageSquare
 type PackageDetails={rentalLkr:number|null;sd:string;hd:string;includedCount:number;extraChargeCount:number;unconfirmedCount:number;includedChannels:{number:number;name:string}[];extraChargeChannels:{number:number;name:string;referencePrice:string;packageCell:string}[]};
 type Hit={id:string;title:string;category:string;description:string;details:string[];url:string;sourceStatus:string;packageDetails?:PackageDetails};
 type Reply={question:string;results:Hit[];status:string;message:string};
+type AiReply={question:string;status:string;answer:string;message:string;sources:{number:number;title:string;url:string;sourceStatus:string}[]};
 type Gap={id:string;topic:string;problem:string;source:string;createdAt:string;status:"DRAFT_UNSUBMITTED"};
 type Metric={asked:number;matched:number;unmatched:number;totalMs:number};
 const gapKey="pearl-agent-assist-gaps-v1";
@@ -18,6 +19,8 @@ export default function AssistWorkspace(){
  const [input,setInput]=useState("");
  const [thread,setThread]=useState<Reply[]>([]);
  const [pending,setPending]=useState(false);
+ const [aiPending,setAiPending]=useState(false);
+ const [aiReply,setAiReply]=useState<AiReply|null>(null);
  const [issue,setIssue]=useState("");
  const [gaps,setGaps]=useState<Gap[]>([]);
  const [metrics,setMetrics]=useState<Metric>(empty);
@@ -42,6 +45,16 @@ export default function AssistWorkspace(){
    record(Math.round(performance.now()-before),results.length>0);
   }catch(e){setIssue(e instanceof Error?e.message:"Search error");}
   finally{setPending(false);}
+ }
+ async function askAI(query:string){
+  const question=textOnly(query.trim());if(question.length<3||aiPending)return;
+  setAiPending(true);setAiReply(null);
+  try{
+   const response=await fetch("/api/knowledge-hub/agent-assist/ai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question,language:locale}),cache:"no-store"});
+   const result=await response.json();
+   setAiReply({question,status:String(result.status||"unavailable"),answer:String(result.answer||""),message:String(result.message||""),sources:Array.isArray(result.sources)?result.sources:[]});
+  }catch{setAiReply({question,status:"unavailable",answer:"",message:"AI endpoint unavailable. Use KH source search.",sources:[]})}
+  finally{setAiPending(false)}
  }
  function report(question:string){
   setGapTopic(question);setGapProblem("Missing answer");setShowGap(true);setNotice("");
@@ -81,7 +94,7 @@ export default function AssistWorkspace(){
     </select>
    </label>
   </header>
-  <p className="mt-5 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-xs leading-5 text-amber-100"><ShieldAlert size={17} className="mr-2 inline"/> DEMO: Deterministic KH search, NOT a generative LLM or approved production assistant. Some SOPs and PEO TV prices may be historical or unverified. Only enter generic, non-confidential examples. Language selector changes interface prompts, not the source-answer language.</p>
+  <p className="mt-5 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-xs leading-5 text-amber-100"><ShieldAlert size={17} className="mr-2 inline"/> DEMO: KH source search works without an AI key. A protected generative RAG route is available only when the server owner explicitly configures and enables it. Some KH records are historical or unverified. Never enter customer data, account numbers or call transcripts.</p>
   <div className="mt-6 grid min-w-0 gap-5 xl:grid-cols-[minmax(0,1.6fr)_minmax(270px,1fr)]">
    <div className="min-w-0 space-y-5">
     <section className="min-w-0 rounded-2xl border border-violet-500/40 bg-[#131d39] p-4 sm:p-6">
@@ -89,10 +102,19 @@ export default function AssistWorkspace(){
      <form onSubmit={e=>{e.preventDefault();void ask(input)}} className="mt-4 flex min-w-0 flex-col gap-2 sm:flex-row">
       <input aria-label="Ask Knowledge Hub" value={input} onChange={e=>setInput(e.target.value.slice(0,180))} placeholder={words.prompt} className="min-w-0 flex-1 rounded-xl border border-slate-600 bg-[#080f25] px-4 py-3 text-sm outline-none focus:border-violet-400"/>
       <button type="submit" disabled={pending||input.trim().length<2} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-violet-600 px-5 py-3 text-sm font-bold disabled:opacity-40"><Search size={17}/>{pending?"Searching…":words.ask}</button>
+      <button type="button" disabled={aiPending||input.trim().length<3} onClick={()=>void askAI(input)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-teal-400/50 bg-teal-800/70 px-4 py-3 text-sm font-bold disabled:opacity-40"><Sparkles size={17}/>{aiPending?"Asking AI…":"Ask AI (opt-in)"}</button>
      </form>
      <div className="mt-3 flex flex-wrap gap-2">{examples.map(q=><button type="button" disabled={pending} key={q} onClick={()=>void ask(q)} className="rounded-full border border-violet-400/30 px-3 py-2 text-xs text-violet-200 hover:bg-violet-500/20 disabled:opacity-50">{q}</button>)}</div>
      {issue&&<p role="alert" className="mt-3 rounded-lg border border-red-500/40 p-3 text-sm text-red-200">{issue}</p>}
-     {!thread.length&&<div className="mt-6 rounded-xl border border-dashed border-slate-600 p-6 text-center text-sm text-slate-400"><Sparkles className="mx-auto mb-2 text-violet-300"/> Search KH source entries to see answers with direct references. No model-generated facts.</div>}
+     {aiReply&&<section aria-live="polite" className="mt-4 rounded-xl border border-teal-500/40 bg-[#0b2432] p-4">
+      <h3 className="flex items-center gap-2 font-bold text-teal-200"><Sparkles size={17}/> AI Answer · {aiReply.status==="answered"?"Source-grounded":"Not active"}</h3>
+      <p className="mt-2 text-xs text-slate-300">Question: {aiReply.question}</p>
+      <p className="mt-3 whitespace-pre-wrap break-words text-sm leading-7">{aiReply.answer||aiReply.message}</p>
+      {!!aiReply.sources.length&&<div className="mt-4 space-y-2"><h4 className="text-sm font-semibold">Knowledge Hub citations</h4>{aiReply.sources.map(src=><Link key={src.number} href={src.url} className="block rounded-lg border border-slate-600 p-3 text-xs text-cyan-200">[{src.number}] {src.title} · {src.sourceStatus}</Link>)}</div>}
+      {aiReply.status!=="answered"&&<p className="mt-3 text-xs text-amber-200">AI generation is unavailable. Search KH sources still works using the purple Search KH button.</p>}
+     </section>}
+
+     {!thread.length&&<div className="mt-6 rounded-xl border border-dashed border-slate-600 p-6 text-center text-sm text-slate-400"><Sparkles className="mx-auto mb-2 text-violet-300"/> Search KH source entries and citations. The optional AI button produces a grounded answer only when the protected server configuration is enabled.</div>}
      <div className="mt-5 space-y-5" aria-live="polite">{thread.map((reply,i)=><article key={i} className="min-w-0 rounded-xl border border-slate-700 bg-[#0d152c] p-3 sm:p-4">
       <div className="rounded-lg bg-[#263053] p-3 text-sm font-semibold text-white">You: {reply.question}</div>
       {reply.results.length?<div className="mt-4 space-y-3">
