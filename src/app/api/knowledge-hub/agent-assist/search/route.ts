@@ -49,7 +49,7 @@ function terms(str:string){return str.toLowerCase().normalize("NFKC").replace(/[
 function rank(rec:RecordItem,ts:string[]){
  const title=rec.title.toLowerCase(),main=rec.keywords.toLowerCase(),body=(rec.description+" "+rec.details.join(" ")).toLowerCase(),category=rec.category.toLowerCase();
  const hit=ts.map(t=>title.includes(t)?7:category.includes(t)?4:main.includes(t)?2:body.includes(t)?1:0);
- return hit.some(x=>x>0)?hit.reduce((a,b)=>a+b,0)+ (hit.every(x=>x>0)?3:0):0;
+ return hit.some(x=>x>0)?hit.reduce<number>((a,b)=>a+b,0)+ (hit.every(x=>x>0)?3:0):0;
 }
 export function GET(request:Request){
  const u=new URL(request.url);
