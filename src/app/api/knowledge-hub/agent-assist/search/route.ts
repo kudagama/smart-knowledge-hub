@@ -47,9 +47,16 @@ const index:RecordItem[]=[
 const aliases:Record<string,string>={"fiber":"fibre","fibers":"fibre","peotv":"peo tv","los":"los","pricing":"price","packages":"package","channels":"channel","rentals":"rental","wi-fi":"wifi"};
 function terms(str:string){return str.toLowerCase().normalize("NFKC").replace(/[^\p{L}\p{N}]+/gu," ").split(/\s+/).map(t=>aliases[t]||t).flatMap(t=>t.split(" ")).filter(t=>t.length>1&&!["what","where","when","which","does","the","and","for","with","are","can","you","tell","show","about","give","please","me","all","have","how","much","is","of","in"].includes(t));}
 function rank(rec:RecordItem,ts:string[]){
- const title=rec.title.toLowerCase(),main=rec.keywords.toLowerCase(),body=(rec.description+" "+rec.details.join(" ")).toLowerCase(),category=rec.category.toLowerCase();
- const hit=ts.map(t=>title.includes(t)?7:category.includes(t)?4:main.includes(t)?2:body.includes(t)?1:0);
- return hit.some(x=>x>0)?hit.reduce<number>((a,b)=>a+b,0)+ (hit.every(x=>x>0)?3:0):0;
+ const title=terms(rec.title),query=ts.join(" ");
+ const titlePhrase=title.join(" ");
+ const full=terms([rec.title,rec.category,rec.keywords,rec.description,...rec.details].join(" "));
+ // All meaningful query words must match: unrelated plans must not crowd out exact matches.
+ if(!ts.every(t=>full.some(w=>w===t||w.startsWith(t)&&t.length>=4)))return 0;
+ const exact=titlePhrase===query;
+ const starts=titlePhrase.startsWith(query+" ");
+ const titleHits=ts.filter(t=>title.some(w=>w===t)).length;
+ return (exact?10000:starts?4000:0)+titleHits*200+
+   (rec.category.toLowerCase().includes("package")?15:0)+ts.length*3;
 }
 export function GET(request:Request){
  const u=new URL(request.url);
