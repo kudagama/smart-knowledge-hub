@@ -86,7 +86,7 @@ export default function AgentToolkitPage(){
    ...plans.map(p=>({id:p.id,title:p.name,kind:p.family+" Package",desc:p.description,content:[p.name,p.family,p.description,...p.details].join(" "),url:p.href})),
    ...PEO_EXCEL_SNAPSHOT.packages.map((p,i)=>{
     const included=PEO_EXCEL_SNAPSHOT.channels.filter(c=>(c.availability[i]||"").includes("✔")).length;
-    const extra=PEO_EXCEL_SNAPSHOT.channels.filter(c=>/Rs\\.?|Bouquet/i.test(c.availability[i]||"")&&!(c.availability[i]||"").includes("✔")).length;
+    const extra=PEO_EXCEL_SNAPSHOT.channels.filter(c=>/Rs\.?|Bouquet/i.test(c.availability[i]||"")&&!(c.availability[i]||"").includes("✔")).length;
     return {id:"peo-package-"+p.id,title:p.name,kind:"PEO TV Package",
       desc:"Excel rental: "+(p.rentalLkr==null?"Not stated":"Rs. "+p.rentalLkr.toLocaleString("en-LK"))+"/month · SD "+p.sd+" · HD "+p.hd+" · Included channel rows "+included+" · Extra-charge rows "+extra,
       content:[p.name,"PEO TV package details channels price rental included extra charges","SD "+p.sd,"HD "+p.hd].join(" "),
