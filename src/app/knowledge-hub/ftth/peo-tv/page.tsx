@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { PEO_TV_POLICY } from '@/data/peoTvPolicy';
+import { PEO_EXCEL_SNAPSHOT } from '@/data/peoExcelSnapshot';
 import { Tv, ArrowLeft, ArrowRight, Grid } from 'lucide-react';
 
 export default function FTTHPeoTvPage() {
@@ -66,6 +67,37 @@ export default function FTTHPeoTvPage() {
       {/* 4. MAIN CONTENT */}
       <div className="flex-1 p-6 md:p-8 space-y-6">
         <div className="max-w-5xl mx-auto space-y-6">
+
+          {/* PEO TV package-rental source reference is distinct from connection charges and taxes. */}
+          <section className="rounded-2xl border border-indigo-200 bg-white p-5 shadow-sm space-y-4" aria-label="PEO TV Excel packages and monthly reference rentals">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <p className="text-[10px] font-black uppercase tracking-widest text-indigo-700">PEO TV Packages &amp; Charges · Excel Reference</p>
+                <h2 className="mt-1 text-xl font-black text-slate-900">Monthly Package Rental Reference</h2>
+                <p className="mt-2 max-w-2xl text-xs leading-5 text-slate-600">These 12 monthly rental figures come from the supplied PEO TV Excel channel matrix, not the connection-charge table. Tax inclusion, active availability and effective dates have not been independently confirmed; verify against approved tariffs before customer use.</p>
+              </div>
+              <Link href="/knowledge-hub/agent-toolkit/peo-tv-guide" className="inline-flex items-center gap-2 rounded-lg bg-indigo-700 px-4 py-2.5 text-xs font-black text-white hover:bg-indigo-800">Browse Channels &amp; Packages <ArrowRight className="h-4 w-4" /></Link>
+            </div>
+            <div className="overflow-x-auto rounded-xl border border-slate-200">
+              <table className="w-full min-w-[570px] text-left text-xs">
+                <thead className="bg-indigo-50 text-indigo-950">
+                  <tr><th className="p-3">Package</th><th className="p-3 text-right">Excel Monthly Rental</th><th className="p-3 text-right">SD Channels (Matrix)</th><th className="p-3 text-right">HD Channels (Matrix)</th></tr>
+                </thead>
+                <tbody>{PEO_EXCEL_SNAPSHOT.packages.map(p => (
+                  <tr key={p.id} className="border-t border-slate-100 text-slate-800">
+                    <td className="p-3 font-semibold">{p.name}</td>
+                    <td className="p-3 text-right font-black">{p.rentalLkr == null ? 'Not stated' : 'Rs. ' + p.rentalLkr.toLocaleString('en-LK')}</td>
+                    <td className="p-3 text-right">{p.sd || 'N/A'}</td>
+                    <td className="p-3 text-right">{p.hd || 'N/A'}</td>
+                  </tr>
+                ))}</tbody>
+              </table>
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
+              <span className="font-medium text-amber-800">Source: supplied Excel reference snapshot · not verified current commercial pricing · tax treatment unknown.</span>
+              <Link href="/knowledge-hub/agent-toolkit/peo-tv-guide" className="font-bold text-indigo-700 underline underline-offset-2">See complete channel availability, source prices and PEO TV Guide</Link>
+            </div>
+          </section>
 
           {/* Commercial packages and policies: structured SharePoint reference, separate from technical fault SOPs */}
           <section className="space-y-5" aria-label="PEO TV packages charges and additional connections">
