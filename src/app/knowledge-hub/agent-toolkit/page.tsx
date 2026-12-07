@@ -90,7 +90,7 @@ export default function AgentToolkitPage(){
     return {id:"peo-package-"+p.id,title:p.name,kind:"PEO TV Package",
       desc:"Excel rental: "+(p.rentalLkr==null?"Not stated":"Rs. "+p.rentalLkr.toLocaleString("en-LK"))+"/month · SD "+p.sd+" · HD "+p.hd+" · Included channel rows "+included+" · Extra-charge rows "+extra,
       content:[p.name,"PEO TV package details channels price rental included extra charges","SD "+p.sd,"HD "+p.hd].join(" "),
-      url:"/knowledge-hub/agent-toolkit/peo-tv-guide"};
+      url:"/knowledge-hub/agent-toolkit/peo-tv-guide?package="+p.id};
    })
   ];
   const q=corrected(query);
