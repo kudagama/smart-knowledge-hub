@@ -5,7 +5,20 @@ import { TRIO_PACKAGES } from "@/data/trioPackages";
 import { PEO_EXCEL_SNAPSHOT } from "@/data/peoExcelSnapshot";
 
 export const dynamic="force-dynamic";
-type RecordItem={id:string;title:string;category:string;description:string;details:string[];url:string;sourceStatus:string;keywords:string};
+type PeoPackageDetail={rentalLkr:number|null;sd:string;hd:string;includedCount:number;extraChargeCount:number;unconfirmedCount:number;includedChannels:{number:number;name:string}[];extraChargeChannels:{number:number;name:string;referencePrice:string;packageCell:string}[]};
+type RecordItem={id:string;title:string;category:string;description:string;details:string[];url:string;sourceStatus:string;keywords:string;packageDetails?:PeoPackageDetail};
+const peoPackages=PEO_EXCEL_SNAPSHOT.packages;
+function peoDetails(id:string):PeoPackageDetail{
+ const idx=peoPackages.findIndex(p=>p.id===id);
+ const p=peoPackages[idx];
+ const entries=PEO_EXCEL_SNAPSHOT.channels.map(c=>({...c,cell:c.availability[idx]||""}));
+ const included=entries.filter(c=>c.cell.includes("✔"));
+ const extra=entries.filter(c=>!/✔/.test(c.cell)&&/Rs\\.?|Bouquet/i.test(c.cell));
+ return {rentalLkr:p.rentalLkr,sd:p.sd,hd:p.hd,includedCount:included.length,extraChargeCount:extra.length,
+  unconfirmedCount:entries.length-included.length-extra.length,
+  includedChannels:included.slice(0,15).map(c=>({number:c.number,name:c.name})),
+  extraChargeChannels:extra.slice(0,15).map(c=>({number:c.number,name:c.name,referencePrice:c.referencePrice,packageCell:c.cell}))};
+}
 const index:RecordItem[]=[
  ...Object.values(KNOWLEDGE_HUB_SOPS).map(s=>({
   id:"sop-"+s.id,title:s.title,category:"Guided SOP",description:s.summary,
@@ -32,7 +45,11 @@ const index:RecordItem[]=[
  ...PEO_EXCEL_SNAPSHOT.packages.map(p=>({
   id:"peo-package-"+p.id,title:p.name,category:"PEO TV Package",
   description:"Excel monthly rental reference: "+(p.rentalLkr==null?"Not stated":"Rs. "+p.rentalLkr.toLocaleString("en-LK"))+". Tax inclusion unknown.",
-  details:["Matrix SD channels: "+(p.sd||"N/A"),"Matrix HD channels: "+(p.hd||"N/A")],
+  details:["Monthly rental: "+(p.rentalLkr==null?"Not specified":"Rs. "+p.rentalLkr.toLocaleString("en-LK"))+" (Excel reference, tax not confirmed)",
+   "Matrix header SD channels: "+(p.sd||"N/A"),"Matrix header HD channels: "+(p.hd||"N/A"),
+   "Included rows in uploaded matrix: "+peoDetails(p.id).includedCount,
+   "Extra-fee rows in uploaded matrix: "+peoDetails(p.id).extraChargeCount],
+  packageDetails:peoDetails(p.id),
   url:"/knowledge-hub/agent-toolkit/peo-tv-guide",sourceStatus:"Unverified Excel snapshot, not a live tariff",
   keywords:[p.name,"peo tv channel package charges monthly rental prices"].join(" ")
  })),
@@ -67,6 +84,23 @@ export function GET(request:Request){
  const peoIntent=/\b(?:peo\s*tv|peotv|peo\s+(?:family|silver|gold|bronze|titanium|platinum|unnatham|uthayam|entertainment))\b/i.test(q);
  const faultIntent=/\b(?:los|pon|red light|wifi not working|slow browsing|fault|troubleshoot)\b/i.test(q);
  const channelIntent=/\b(?:channel|channels|ch\s*\d+)\b/i.test(q)||/\b\d{2,3}\b/.test(q);
+ // A named PEO package is a direct entity lookup, not a bag-of-words search.
+ // Choose the longest name first to avoid Silver matching Silver Plus.
+ const normalizedQ=terms(q).filter(t=>!["package","packages","detail","details","channel","channels","list","include","included","available","price","rental","charge","charges","peo","tv"].includes(t));
+ const namedPeo=peoPackages.slice().sort((a,b)=>b.name.length-a.name.length).find(p=>{
+  const nm=terms(p.name).filter(t=>t!=="peo");
+  const withoutPrefix=nm.filter(t=>t!=="tv");
+  return withoutPrefix.length>0&&withoutPrefix.every(t=>normalizedQ.includes(t))&&
+   (/(?:peo\s*tv|peo|channel|package)/i.test(q));
+ });
+ if(namedPeo){
+  const hit=index.find(r=>r.id==="peo-package-"+namedPeo.id);
+  if(hit)return NextResponse.json({query:q,mode:"SOURCE_MATCHING_NOT_GENERATIVE_AI",sourceCount:index.length,
+    status:"matched",results:[{id:hit.id,title:hit.title,category:hit.category,description:hit.description,
+      details:hit.details,url:hit.url,sourceStatus:hit.sourceStatus,packageDetails:hit.packageDetails}],
+    message:"Exact PEO TV package found. See reference rental, package channel counts, included/extra-charge examples and linked guide."},
+    {headers:{"Cache-Control":"no-store"}});
+ }
  const restricted=index.filter(r=>{
   if(faultIntent)return r.category==="Guided SOP";
   if(peoIntent&&productIntent&&!channelIntent)return r.category==="PEO TV Package";
@@ -78,7 +112,8 @@ export function GET(request:Request){
  const matches=ts.length?candidates.map(r=>({r,score:rank(r,ts)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,limit):[];
  return NextResponse.json({query:q,mode:"SOURCE_MATCHING_NOT_GENERATIVE_AI",sourceCount:index.length,
   status:matches.length?"matched":"no_match",results:matches.map(({r})=>({id:r.id,title:r.title,category:r.category,
-  description:r.description,details:r.details.slice(0,5),url:r.url,sourceStatus:r.sourceStatus})),
+  description:r.description,details:r.details.slice(0,5),url:r.url,sourceStatus:r.sourceStatus,
+  ...(r.packageDetails?{packageDetails:r.packageDetails}:{})})),
   message:matches.length?"Relevant reference entries found; verify source status before customer advice.":"No source-backed answer found. Report a knowledge gap rather than guessing."},
   {headers:{"Cache-Control":"no-store"}});
 }
