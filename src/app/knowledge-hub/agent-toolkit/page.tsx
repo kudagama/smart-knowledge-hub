@@ -52,9 +52,10 @@ function corrected(input:string){
 }
 function money(value:number|null|undefined){return value==null?"Not verified": "Rs. "+value.toLocaleString("en-LK",{maximumFractionDigits:2});}
 function score(text:string,target:string){
- const terms=corrected(text).split(" ").filter(Boolean);
- const hay=normalize(target);
- return terms.reduce((sum,w)=>sum+(hay.includes(w)? (w.length>3?3:1) :0),0);
+ const words=corrected(text).split(" ").filter(Boolean);
+ const hay=normalize(target).split(" ");
+ if(!words.length||!words.every(w=>hay.some(h=>h===w||w.length>=4&&h.startsWith(w))))return 0;
+ return words.reduce((sum,w)=>sum+(hay.includes(w)?3:0),0);
 }
 
 export default function AgentToolkitPage(){
@@ -83,7 +84,13 @@ export default function AgentToolkitPage(){
    ...SOP_LIST.map(s=>({id:"sop-"+s.id,title:s.title,kind:"SOP",desc:s.summary,content:[s.title,s.summary,s.key_decision,...s.steps.map(x=>x.title+" "+x.action)].join(" "),url:s.url})),
    ...plans.map(p=>({id:p.id,title:p.name,kind:p.family+" Package",desc:p.description,content:[p.name,p.family,p.description,...p.details].join(" "),url:p.href}))
   ];
-  return items.map(it=>({...it,rank:score(query,it.content)})).filter(it=>it.rank>0).sort((a,b)=>b.rank-a.rank).slice(0,15);
+  const q=corrected(query);
+  return items.map(it=>{
+   const exact=normalize(it.title)===q;
+   const titleMatch=score(query,it.title);
+   const rank=score(query,it.content)+(exact?10000:0)+(titleMatch?titleMatch*100:0);
+   return {...it,rank};
+  }).filter(it=>it.rank>0).sort((a,b)=>b.rank-a.rank).slice(0,15);
  },[query]);
  const runSearch=()=>{const start=performance.now();void start;setSearchTime(null);};
  const openSop=(id:string)=>{setSelectedSop(id);setStepIndex(0);setChecked([]);setTab("guide");};
