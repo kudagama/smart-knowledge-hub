@@ -107,6 +107,24 @@ export default function FTTHBroadbandPage() {
                       <div className="text-2xl font-black text-blue-900">Rs. {plan.baseRentalLkr?.toLocaleString('en-LK')}</div>
                       <p className="text-xs text-slate-500">Monthly rental before tax (2026 form)</p>
                     </div>
+                    {plan.downloadMbps != null && plan.uploadMbps != null && (
+                      <div className="rounded-xl border border-blue-100 bg-blue-50 p-3">
+                        <p className="mb-2 text-xs font-bold text-slate-600">Published bandwidth</p>
+                        <dl className="grid grid-cols-2 gap-3">
+                          <div>
+                            <dt className="text-xs text-slate-600">Download</dt>
+                            <dd className="text-lg font-black text-blue-900">{plan.downloadMbps.toLocaleString('en-LK')} <span className="text-xs font-semibold">Mbps</span></dd>
+                          </div>
+                          <div>
+                            <dt className="text-xs text-slate-600">Upload</dt>
+                            <dd className="text-lg font-black text-blue-900">{plan.uploadMbps.toLocaleString('en-LK')} <span className="text-xs font-semibold">Mbps</span></dd>
+                          </div>
+                        </dl>
+                        {(plan.id === 'unlimited-edge' || plan.id === 'unlimited-turbo') && (
+                          <p className="mt-2 text-xs text-slate-600">Categorized under 1G</p>
+                        )}
+                      </div>
+                    )}
                     <dl className="space-y-2 border-t border-slate-100 pt-3 text-xs">
                       <div className="flex justify-between gap-3"><dt className="text-slate-600">Composite effective tax</dt><dd className="font-bold">{plan.effectiveCompositeTaxRatePercent}%</dd></div>
                       <div className="flex justify-between gap-3"><dt className="text-slate-600">Illustrative tax amount</dt><dd className="font-bold">Rs. {plan.indicativeTaxLkr?.toLocaleString('en-LK',{minimumFractionDigits:2,maximumFractionDigits:2})}</dd></div>
